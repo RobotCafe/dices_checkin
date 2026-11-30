@@ -10,8 +10,8 @@ adds what a picture can't say: data, rules, behaviour and edge cases. Where a mo
 is out (staff-written notes, see section 3), the plan wins; otherwise build what the mockup shows. All names and
 numbers in the mockups are samples, except Growing Up Denman's prices and session dates.
 
-The new design is a whole app, not a new home page: Today, Session, Programs, Calendar, People and Reports, with
-the admin tools folded into those screens (section 4), plus a public calendar for dices.ca.
+The new design is a whole app, not a new home page: Today, Session, Programs, Calendar, People and Reports, an
+Admin page for the admin (section 4), plus a public calendar for dices.ca.
 
 | Mockup | Screen | Step |
 |---|---|---|
@@ -20,7 +20,7 @@ the admin tools folded into those screens (section 4), plus a public calendar fo
 | ChildInfo, ChildInfoPhone | Info panel for one child | 2 |
 | Calendar | Internal calendar, all programs | 4 |
 | Program | Programs page with calendar and tabs | 5 |
-| (none: follow the mockups' style) | Login, People, Review | 0, 6 |
+| (none: follow the mockups' style) | Login, People, Admin | 0, 6 |
 | PublicCalendar, PublicCalendarPhone | Public calendar embedded on dices.ca | 7 |
 
 ## 0. Ground rules (every step)
@@ -131,16 +131,33 @@ else. Staff don't write notes in the app. So:
 - Passes created before this step have no notes. Optionally, an admin script fills them from the raw payloads in
   `payments/`.
 
-## 4. Admin is folded into the app
+## 4. Admin page, and admin controls in the other screens
 
-There is no separate Admin screen. The admin uses the same screens as staff and sees extra controls:
-- **Navigation** (as in the mockups): Today, Programs, Calendar, People, Reports. Program leads and staff see
-  Today, Programs, Calendar and People, limited to their programs. Reports is admin only.
-- Programs > Settings: create and edit programs (everything now in the Admin programs form plus the new fields).
-- People > Staff: invite and remove staff, set role and programs, write the invite email.
-- People > Families: edit person and household details, merge duplicates.
-- Review page: payments needing review and overrides to follow up (reached from Today's "Needs attention").
-- `/admin` goes away at the end of step 6 (redirect to `/people`).
+Not every program is visible to every staff member, so access is managed in one place: an **Admin** page, for the
+admin only, modelled on GreenRaven's Settings page (owner-only; role management, invite user, active users, invite
+email template; the IT admin can't be removed). The everyday screens show the admin a few extra controls where they
+belong (Programs > Settings, "Edit details" in the info panel), but who-sees-what lives on the Admin page.
+
+- **Navigation:** Today, Programs, Calendar, People, Reports as in the mockups, plus **Admin** at the end for the
+  admin only. Staff and program leads see Today, Programs, Calendar and People, limited to their programs.
+- **Admin page (`/admin`)** sections:
+  - **Staff and program access:** every staff member with role (Admin / Staff) and the programs they can see, as
+    a grid of staff by program checkboxes (or "All programs"). Changing access takes effect immediately (it's the
+    `programIds` the rules already use). Remove staff. The master admin (Nicolas) is protected: no UI path can
+    remove or demote them, and the rules refuse it too.
+  - **Invite staff:** Google email, name, role, programs. Saving creates `staff/{email}`; then the invite email
+    (below) is sent or opened.
+  - **Invite email:** an editable template (subject, greeting, body, sign-off) stored in `settings/inviteEmail`,
+    with placeholders for name, programs, app link and inviter. No password link is needed: staff sign in with
+    Google using the invited address.
+  - **Needs review:** payments needing review (reason, link to the raw payment) and overrides to follow up with
+    "Mark followed up". Today's "Needs attention" links here.
+  - **Merge duplicates** (moved from the current admin page).
+- **Programs > Settings:** create and edit programs (admin; leads read-only).
+- **Sending the invite** (open question 4): start with "Open in email" (a `mailto:` link that opens the admin's own mail program
+  with the email filled in) and "Copy text": no setup. Later, optionally send automatically through Resend as
+  GreenRaven does (server route, `RESEND_API_KEY`, send from an @dices.ca address, which needs Resend's DNS records
+  added at Canadian Web Hosting).
 
 ## 5. The steps
 
@@ -180,7 +197,7 @@ There is no separate Admin screen. The admin uses the same screens as staff and 
   - The current page is highlighted; Today stays highlighted on session pages.
   - Nav items for screens not built yet stay hidden until their step.
   - Phone: the header shrinks to the logo, avatar and a menu.
-  - `/reports` and `/admin` move into the shell.
+  - `/reports` and `/admin` move into the shell (Admin appears in the nav for the admin only).
 - **Today (`/`)**, as in Main:
   - The long BC date, and "N programs running today. Tap one to open its session."
   - One card per session today, by start time. Each card has a colour stripe, name, time and location, a status
@@ -189,8 +206,8 @@ There is no separate Admin screen. The admin uses the same screens as staff and 
   - Headcount programs show today's count with −1 / +1 right on the card.
   - "Open session" is filled when the session is open, outlined otherwise.
   - Below: "Coming up this week" (next 7 days, max 6).
-  - Admins only: "Needs attention" (payments needing review, overrides to follow up), linking to the Review
-    page; until step 6 it links to `/admin`.
+  - Admins only: "Needs attention" (payments needing review, overrides to follow up), linking to the Admin
+    page's Needs review section.
   - Programs with no session today are still reachable (Programs page, or a short "Other programs" list), so
     catch-up days work.
   - The clock re-checks every minute.
@@ -269,27 +286,12 @@ There is no separate Admin screen. The admin uses the same screens as staff and 
     - the question pieces for name, birth, dietary, notes and guardian
 - **Phone:** the side list becomes a dropdown.
 
-### Step 6: People and Review (the rest of Admin)
-- **People > Families** (all staff, scoped):
-  - Search children and caregivers.
-  - Rows open the info panel.
-  - Admin can also edit details and merge duplicates (moved from `/admin`).
-- **People > Staff** (admin only):
-  - The staff list with role and programs; Remove.
-  - **Invite staff:**
-    1. The admin enters a Google email, a role and programs.
-    2. Saving creates the `staff/{email}` doc, as now.
-    3. An "Invite email" dialog opens with the email already written:
-       - the app link
-       - "sign in with Google using this address"
-       - which programs they'll see
-       - who invited them
-    4. "Open in email" (a `mailto:` link, which opens the admin's own mail program) and "Copy text". No email
-       service is needed. The admin can edit the text before sending.
-- **Review** (admin):
-  - Payments needing review, with the reason and a link to the raw payment (moved from `/admin`).
-  - Overrides to follow up, with "Mark followed up" (sets `override.resolvedBy/At`).
-- Remove `/admin` (redirect to `/people`).
+### Step 6: People and the Admin page
+- **People** (all staff, scoped): search children and caregivers; rows open the info panel; the admin can edit
+  details.
+- **Admin page** as in section 4: staff and program access grid, invite staff with the editable invite email,
+  needs review, merge duplicates. Restyle the current `/admin` into it; keep the route. Rules tests: only the admin
+  writes `staff/` and `settings/`; the master admin's staff doc can't be deleted or demoted.
 
 ### Step 7: Public calendar for dices.ca
 - `/public/calendar`, no sign-in, as in PublicCalendar and PublicCalendarPhone:
@@ -320,13 +322,15 @@ There is no separate Admin screen. The admin uses the same screens as staff and 
 2. **Step 2:** which Zeffy questions count as notes for Growing Up Denman? Suggested: "Other dietary restrictions"
    and "suggestions". The cost acknowledgment checkbox isn't a note.
 3. **Step 7:** which programs are public; prices typed into the app, or read from Zeffy?
-4. **Anytime:** retention: how long to keep visits and raw Zeffy payloads (including their answers).
+4. **Step 6:** invite emails: "Open in email" only, or also send automatically through Resend (needs DNS records
+   at Canadian Web Hosting)?
+5. **Anytime:** retention: how long to keep visits and raw Zeffy payloads (including their answers).
 
 Settled on 2026-11-29 (see HANDOFF decisions):
 - Coming back the same day is free.
 - Only staff and admins see child and caregiver data.
 - Notes come only from Zeffy.
-- Navigation follows the mockups, with admin folded in.
+- Navigation follows the mockups, plus an Admin page (admin only) that controls which staff see which programs.
 - Year Supporter is a season pass for one program.
 - Images go in US Storage (Blaze is on).
 

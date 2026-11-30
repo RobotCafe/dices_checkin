@@ -37,8 +37,8 @@ Programs like Growing Up Denman had no way to collect payment at registration or
   Nothing personal on public pages, in URLs or in logs. This is what `firestore.rules` already enforces.
 - **Notes come only from Zeffy:** the answers given in the Zeffy form when buying a pass. Staff don't write notes.
 - **The redesign follows the mockups** in `docs/design-mockups/` for visuals and navigation (Today, Programs,
-  Calendar, People, Reports). There is no separate Admin screen: the admin uses the same screens with extra
-  controls, including inviting staff (the app writes the invite email for the admin to send).
+  Calendar, People, Reports), plus an **Admin page** (admin only, modelled on GreenRaven's Settings page) where
+  the admin invites staff, writes the invite email and controls which programs each staff member can see.
 - Check-in **and** check-out are recorded. "Close session" checks out everyone left, flagged as automatic.
 - Duplicate people can be merged (admin). Staff-only login: one master admin, staff by invite (Google sign-in).
   Invited staff can be limited to specific programs (program leads).
