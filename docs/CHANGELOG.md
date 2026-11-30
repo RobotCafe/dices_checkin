@@ -8,6 +8,17 @@ Sections per release: **Added** (new features), **Changed** (behaviour that work
 
 ## Unreleased
 
+### Added
+- A clickable demo of the new design at `/demo`, with made-up families (no sign-in, nothing saved, never touches
+  the real database). It covers Today, check-in and check-out with Undo and override, the info panel, Programs
+  (overview, people, passes, sessions, settings), the Calendar, People, Reports, Admin (staff access, invites,
+  invite email, review), the sign-in screen and the public calendar for dices.ca. A switch shows the app as the
+  admin or as a program lead. The demo pretends it's Friday, February 19, 2027, 10:15 am.
+- Program schedules: weekly sessions, days off and one-off sessions, with tests (Growing Up Denman: 25 Fridays).
+
+### Fixed
+- Growing Up Denman has no session on Friday, February 26, 2027 (archived in Zeffy); the notes had missed it.
+
 ### Changed
 - Coming back the same day no longer uses another punch. Each program runs once a day, so if someone checks out
   and returns, the app checks them back in for free (even if their punch card or drop-in is now used up). The
