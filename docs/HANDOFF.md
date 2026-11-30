@@ -38,7 +38,8 @@ Programs like Growing Up Denman had no way to collect payment at registration or
 - **Notes come only from Zeffy:** the answers given in the Zeffy form when buying a pass. Staff don't write notes.
 - **The redesign follows the mockups** in `docs/design-mockups/` for visuals and navigation (Today, Programs,
   Calendar, People, Reports), plus an **Admin page** (admin only, modelled on GreenRaven's Settings page) where
-  the admin invites staff, writes the invite email and controls which programs each staff member can see.
+  the admin invites staff (emails sent through **Resend**, the same pattern as GreenRaven), edits the invite
+  email and controls which programs each staff member can see.
 - Check-in **and** check-out are recorded. "Close session" checks out everyone left, flagged as automatic.
 - Duplicate people can be merged (admin). Staff-only login: one master admin, staff by invite (Google sign-in).
   Invited staff can be limited to specific programs (program leads).
@@ -153,7 +154,8 @@ payment.completed / updated / deleted. Switch the URL to checkin.dices.ca once t
 keeps working regardless). API key verified (read-only use).
 
 **Leftovers for Nicolas**: delete `default-canada`; delete the service account key file
-(`dices-checkin-firebase-adminsdk-*.json`, git-ignored) from the project folder; add the CNAME.
+(`dices-checkin-firebase-adminsdk-*.json`, git-ignored) from the project folder; add the CNAME and, for invite emails, Resend's DNS records (BUILD-PLAN
+section 4); both need the Canadian Web Hosting login, which Nicolas is getting.
 
 **Gotchas on this machine**: the PC clock was an hour off (Pacific zone, set by hand), which made Google reject
 the service account and the Firebase CLI login; fixed by setting Windows to UTC-7 (Yukon) with automatic time.

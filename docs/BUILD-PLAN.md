@@ -154,10 +154,30 @@ belong (Programs > Settings, "Edit details" in the info panel), but who-sees-wha
     "Mark followed up". Today's "Needs attention" links here.
   - **Merge duplicates** (moved from the current admin page).
 - **Programs > Settings:** create and edit programs (admin; leads read-only).
-- **Sending the invite** (open question 4): start with "Open in email" (a `mailto:` link that opens the admin's own mail program
-  with the email filled in) and "Copy text": no setup. Later, optionally send automatically through Resend as
-  GreenRaven does (server route, `RESEND_API_KEY`, send from an @dices.ca address, which needs Resend's DNS records
-  added at Canadian Web Hosting).
+- **Sending the invite: Resend, following GreenRaven** (decided 2026-11-29). Reuse the pattern in
+  `GreenRaven/src/lib/email.ts` and `src/app/api/auth/invite/route.ts` / `resend-invite/route.ts`:
+  - `src/lib/email.ts` (server-only): a lazily created Resend client (a missing `RESEND_API_KEY` must not break
+    the build), `InviteEmailTemplate` with defaults, `buildInviteHtml()` (table layout, DICES logo and colours)
+    plus a plain-text version, `sendInviteEmail()`.
+  - `POST /api/staff/invite`: verifies the caller's Firebase ID token (Bearer header) and that `staff/{email}` is
+    an admin; validates the email, role and programs; writes `staff/{email}` with the Admin SDK (`invitedBy`,
+    `invitedAt`); loads `settings/inviteEmail` over the defaults; sends; returns `{ success, emailSent }`. If
+    the send fails the staff member is still added and the page says "Added, but the email didn't send: Resend
+    or Copy text".
+  - `POST /api/staff/resend-invite`: same checks, sends again, records `lastInviteAt`.
+  - Differences from GreenRaven: no Firebase Auth user is created and no password link (staff sign in with
+    Google), so the email just links to the app (https://checkin.dices.ca once the CNAME is live, until then
+    dices-checkin.vercel.app) and says which Google address to use and which programs they'll see.
+  - Template editor on the Admin page: subject, from name, reply-to, greeting, body, footer, with a preview.
+  - Keep "Copy text" as a fallback. Tests: the route refuses non-admins and bad input; the HTML escapes names;
+    Resend is stubbed (never send real email from tests).
+  - **Setup (Nicolas, once the Canadian Web Hosting login is found):** create a Resend account (free plan: 3,000
+    emails a month, 100 a day), add the domain dices.ca, and add Resend's DNS records at Canadian Web Hosting:
+    a DKIM TXT record (`resend._domainkey`) and the SPF/MX records on the `send` subdomain. They don't touch
+    dices.ca's existing email or website records. Then create an API key with sending access only, and add
+    `RESEND_API_KEY` and `INVITE_FROM` (e.g. `DICES check-in <checkin@dices.ca>`) to `.env.local` and to Vercel
+    (production and preview). Until the domain is verified, Resend only sends to the account owner's address, so
+    use Copy text meanwhile.
 
 ## 5. The steps
 
@@ -289,7 +309,7 @@ belong (Programs > Settings, "Edit details" in the info panel), but who-sees-wha
 ### Step 6: People and the Admin page
 - **People** (all staff, scoped): search children and caregivers; rows open the info panel; the admin can edit
   details.
-- **Admin page** as in section 4: staff and program access grid, invite staff with the editable invite email,
+- **Admin page** as in section 4: staff and program access grid, invite staff with the editable invite email sent through Resend,
   needs review, merge duplicates. Restyle the current `/admin` into it; keep the route. Rules tests: only the admin
   writes `staff/` and `settings/`; the master admin's staff doc can't be deleted or demoted.
 
@@ -322,9 +342,7 @@ belong (Programs > Settings, "Edit details" in the info panel), but who-sees-wha
 2. **Step 2:** which Zeffy questions count as notes for Growing Up Denman? Suggested: "Other dietary restrictions"
    and "suggestions". The cost acknowledgment checkbox isn't a note.
 3. **Step 7:** which programs are public; prices typed into the app, or read from Zeffy?
-4. **Step 6:** invite emails: "Open in email" only, or also send automatically through Resend (needs DNS records
-   at Canadian Web Hosting)?
-5. **Anytime:** retention: how long to keep visits and raw Zeffy payloads (including their answers).
+4. **Anytime:** retention: how long to keep visits and raw Zeffy payloads (including their answers).
 
 Settled on 2026-11-29 (see HANDOFF decisions):
 - Coming back the same day is free.
@@ -333,6 +351,7 @@ Settled on 2026-11-29 (see HANDOFF decisions):
 - Navigation follows the mockups, plus an Admin page (admin only) that controls which staff see which programs.
 - Year Supporter is a season pass for one program.
 - Images go in US Storage (Blaze is on).
+- Invite emails are sent through Resend, as in GreenRaven.
 
 ## 8. Not part of this redesign (from HANDOFF)
 - Zeffy test purchases and checking the real payload.
