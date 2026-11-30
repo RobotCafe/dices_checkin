@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Child info panel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;font-family:'Figtree',system-ui,sans-serif;color:#1E2A26;background:#fff}
+a{color:#1F6B57}a:hover{color:#14493B}
+</style>
+</helmet>
+<div style="width:460px;height:940px;box-sizing:border-box;background:#fff;border-left:1px solid #DAD6CB;display:flex;flex-direction:column">
+
+<header style="padding:20px 24px 16px;border-bottom:1px solid #E7E3D8;display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+  <div>
+    <h2 style="margin:0;font-size:26px;font-weight:800;letter-spacing:-0.4px">Ada Lindqvist</h2>
+    <div style="margin-top:4px;color:#4A5651;font-size:15px;display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:99px;background:#1F6B57;display:inline-block"></span>Growing Up Denman</div>
+  </div>
+  <a href="Session.dc.html" aria-label="Close" style="width:44px;height:44px;border-radius:10px;border:1px solid #B9B4A6;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#1E2A26;font-size:24px;line-height:1">×</a>
+</header>
+
+<div style="flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:22px">
+
+  <section style="background:#E1EFE9;border:1px solid #B7D8CB;border-radius:14px;padding:16px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><strong style="font-size:18px;color:#0F4A2A">Punch card</strong><span style="color:#14493B;font-weight:700">7 of 10 left</span></div>
+    <div style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:10px 0">
+      <div style="height:10px;border-radius:99px;background:#14493B;opacity:.35"></div><div style="height:10px;border-radius:99px;background:#14493B;opacity:.35"></div><div style="height:10px;border-radius:99px;background:#14493B;opacity:.35"></div>
+      <div style="height:10px;border-radius:99px;background:#1F6B57"></div><div style="height:10px;border-radius:99px;background:#1F6B57"></div><div style="height:10px;border-radius:99px;background:#1F6B57"></div><div style="height:10px;border-radius:99px;background:#1F6B57"></div><div style="height:10px;border-radius:99px;background:#1F6B57"></div><div style="height:10px;border-radius:99px;background:#1F6B57"></div><div style="height:10px;border-radius:99px;background:#1F6B57"></div>
+    </div>
+    <div style="font-size:14px;color:#14493B;line-height:1.5">Valid to Jun 25, 2027 · bought Nov 20 · 3 visits, last on Nov 27</div>
+  </section>
+
+  <section>
+    <h3 style="margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4A5651">Child</h3>
+    <div style="display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #E7E3D8"><span style="color:#4A5651">Full name</span><strong style="text-align:right">Ada Lindqvist</strong></div>
+      <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #E7E3D8"><span style="color:#4A5651">Birth date</span><strong style="text-align:right">March 2, 2021 · age 5</strong></div>
+      <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #E7E3D8;align-items:flex-start"><span style="color:#4A5651">Dietary</span><span style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end"><span style="font-weight:700;font-size:14px;background:#FCEBC8;color:#5C3800;padding:4px 10px;border-radius:99px">Vegetarian</span><span style="font-weight:700;font-size:14px;background:#FCEBC8;color:#5C3800;padding:4px 10px;border-radius:99px">No sesame</span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <h3 style="margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4A5651">Caregiver</h3>
+    <div style="display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #E7E3D8"><span style="color:#4A5651">Name</span><strong>Priya Lindqvist</strong></div>
+      <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #E7E3D8"><span style="color:#4A5651">Phone</span><a href="#" style="font-weight:700">250 555 0142</a></div>
+      <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #E7E3D8"><span style="color:#4A5651">Email</span><a href="#" style="font-weight:700">priya@example.com</a></div>
+      <div style="padding:10px 0;border-top:1px solid #E7E3D8;color:#14493B;font-weight:600;display:flex;gap:8px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Confirmed at registration: caregiver stays and takes part</div>
+    </div>
+  </section>
+
+  <section>
+    <h3 style="margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4A5651">Same household</h3>
+    <a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid #DAD6CB;border-radius:12px;color:#1E2A26;text-decoration:none"><span><strong>Bo L.</strong> · age 2</span><span style="font-size:13px;color:#4A5651">under 3, no punch used ›</span></a>
+  </section>
+
+  <section>
+    <h3 style="margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4A5651">Notes</h3>
+    <div style="background:#FBFAF6;border:1px solid #E7E3D8;border-radius:12px;padding:12px 14px;line-height:1.5">Likes the sandbox; reminder about a sunhat.<div style="font-size:13px;color:#4A5651;margin-top:4px">Sam Taylor · Nov 20</div></div>
+    <label for="n" style="position:absolute;left:-9999px">Add a note</label>
+    <textarea id="n" placeholder="Add a note for staff…" style="margin-top:10px;width:100%;box-sizing:border-box;min-height:64px;padding:12px 14px;border-radius:12px;border:1px solid #B9B4A6;font:500 16px 'Figtree',sans-serif;resize:vertical"></textarea>
+  </section>
+</div>
+
+<footer style="padding:14px 24px 18px;border-top:1px solid #E7E3D8;display:flex;flex-direction:column;gap:10px;background:#fff">
+  <div style="display:flex;gap:10px">
+    <a href="#" style="flex:1;min-height:54px;border-radius:12px;background:#1F6B57;color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;text-decoration:none">Check in</a>
+    <a href="#" style="min-height:54px;padding:0 20px;border-radius:12px;border:1px solid #B9B4A6;color:#1E2A26;font-weight:700;display:flex;align-items:center;text-decoration:none">Save note</a>
+  </div>
+  <div style="display:flex;justify-content:space-between;font-size:13px;color:#4A5651"><span>Only staff of this program can see this</span><a href="#">Edit details (admin)</a></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":460,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

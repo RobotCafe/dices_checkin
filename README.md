@@ -6,8 +6,8 @@ on Vercel.
 
 **Live:** https://dices-checkin.vercel.app (planned: https://checkin.dices.ca)
 
-For the full picture (decisions, deployment details, open questions, next steps) read [HANDOFF.md](HANDOFF.md).
-What changed and when: [CHANGELOG.md](CHANGELOG.md).
+For the full picture (decisions, deployment details, open questions, next steps) read [docs/HANDOFF.md](docs/HANDOFF.md).
+What changed and when: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 ## Programs
 Each program (Growing Up Denman, Teen Night, Adult Rec, ...) is a record in Admin > Programs:
@@ -28,7 +28,7 @@ npm run dev         # needs .env.local (see .env.example)
 Pushing to `main` deploys to production on Vercel. Test against the emulator, never the live database.
 
 ## Setting up from scratch
-(Already done for DICES; see HANDOFF.md > Deployment.)
+(Already done for DICES; see docs/HANDOFF.md > Deployment.)
 1. Create a Firebase project. **Create the Firestore database in the console first** and pick the location
    (DICES uses northamerica-northeast1); `firebase deploy` before that creates one in the US. Enable Google
    sign-in, and add your domains under Authentication > Settings > Authorized domains.
@@ -46,8 +46,10 @@ Pushing to `main` deploys to production on Vercel. Test against the emulator, ne
 ## Rules built in
 - Pass priority at check-in: season, then punch card, then drop-in, then pay-what-you-can.
 - Punch cards cost 1 punch per visit, 0 under the program's free age (Growing Up Denman: under 3).
+- Coming back the same day after checking out is free and counts as one attendance (programs run once a day).
 - Drop-in / pay-what-you-can are single use. Punches left = punches bought minus non-voided visits (works offline).
 - BC time is UTC-7 with no DST (`src/lib/time.ts`).
+- Only signed-in staff and admins can see anything about a child or caregiver.
 - Staff = verified Google email with a doc in `staff/`. The admin sees everything; invited staff can be limited to
   specific programs (program leads) and then can't read other programs' people or visits.
 - Headcount programs store no personal data.
@@ -57,4 +59,5 @@ Pushing to `main` deploys to production on Vercel. Test against the emulator, ne
 - First real Zeffy test purchases (waiting on the bank account being attached in Zeffy).
 - Whether manual cash/e-transfer entries in Zeffy trigger the webhook; if not, a scheduled check of Zeffy's API.
 - Revenue and break-even reports (usage report and CSV export exist), voiding visits, retention/cleanup policy.
-- Testing on the actual tablet.
+- Testing on the Chromebook and phones.
+- The redesign: [docs/BUILD-PLAN.md](docs/BUILD-PLAN.md), mockups in [docs/design-mockups/](docs/design-mockups/).

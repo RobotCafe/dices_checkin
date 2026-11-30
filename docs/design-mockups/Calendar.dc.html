@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calendar: all programs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;font-family:'Figtree',system-ui,sans-serif;color:#1E2A26;background:#F6F4EE}
+a{color:#1F6B57}a:hover{color:#14493B}
+</style>
+</helmet>
+<div style="min-height:940px;background:#F6F4EE;display:flex;flex-direction:column">
+
+<header style="background:#fff;border-bottom:1px solid #DAD6CB;padding:12px 32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+  <div style="display:flex;align-items:center;gap:28px;flex-wrap:wrap">
+    <div style="display:flex;align-items:center;gap:10px"><div style="width:36px;height:36px;border-radius:10px;background:#1F6B57;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center">D</div><strong style="font-size:18px">DICES check-in</strong></div>
+    <nav style="display:flex;gap:6px;flex-wrap:wrap">
+      <a href="Main.dc.html" style="padding:10px 16px;border-radius:10px;color:#1E2A26;font-weight:600;text-decoration:none">Today</a>
+      <a href="Program.dc.html" style="padding:10px 16px;border-radius:10px;color:#1E2A26;font-weight:600;text-decoration:none">Programs</a>
+      <a href="#" style="padding:10px 16px;border-radius:10px;background:#E1EFE9;color:#14493B;font-weight:700;text-decoration:none">Calendar</a>
+      <a href="#" style="padding:10px 16px;border-radius:10px;color:#1E2A26;font-weight:600;text-decoration:none">People</a>
+      <a href="#" style="padding:10px 16px;border-radius:10px;color:#1E2A26;font-weight:600;text-decoration:none">Reports</a>
+    </nav>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <div style="text-align:right;line-height:1.25"><div style="font-weight:700">Alex Morgan</div><div style="font-size:13px;color:#4A5651;display:flex;gap:6px;align-items:center;justify-content:flex-end"><span style="width:8px;height:8px;border-radius:99px;background:#1F7A4D;display:inline-block"></span>Signed in · Admin</div></div>
+    <div style="width:44px;height:44px;border-radius:99px;background:#1F6B57;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center" aria-hidden="true">AM</div>
+  </div>
+</header>
+
+<main style="padding:28px 32px 40px;max-width:1280px;width:100%;box-sizing:border-box;margin:0 auto;display:flex;flex-direction:column;gap:18px">
+  <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center">
+    <div style="display:flex;align-items:center;gap:12px">
+      <h1 style="margin:0;font-size:30px;font-weight:800;letter-spacing:-0.5px">November 2026</h1>
+      <button aria-label="Previous month" style="width:44px;height:44px;border-radius:10px;border:1px solid #B9B4A6;background:#fff;color:#1E2A26;font-size:20px">‹</button>
+      <button aria-label="Next month" style="width:44px;height:44px;border-radius:10px;border:1px solid #B9B4A6;background:#fff;color:#1E2A26;font-size:20px">›</button>
+      <button style="min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #B9B4A6;background:#fff;color:#1E2A26;font:600 15px 'Figtree',sans-serif">Today</button>
+    </div>
+    <div style="display:flex;border:1px solid #B9B4A6;border-radius:12px;overflow:hidden"><span style="padding:11px 18px;background:#fff;font-weight:600">Week</span><span style="padding:11px 18px;background:#1E2A26;color:#fff;font-weight:700">Month</span></div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:8px">
+    <span style="padding:8px 14px;border-radius:99px;background:#1E2A26;color:#fff;font-weight:700;font-size:14px">All programs</span>
+    <span style="padding:8px 14px;border-radius:99px;border:1px solid #DAD6CB;background:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;gap:7px"><span style="width:10px;height:10px;border-radius:99px;background:#1F6B57"></span>Growing Up Denman</span>
+    <span style="padding:8px 14px;border-radius:99px;border:1px solid #DAD6CB;background:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;gap:7px"><span style="width:10px;height:10px;border-radius:99px;background:#B34E14"></span>Arts and Rec</span>
+    <span style="padding:8px 14px;border-radius:99px;border:1px solid #DAD6CB;background:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;gap:7px"><span style="width:10px;height:10px;border-radius:99px;background:#6B4FA3"></span>Teen Night</span>
+    <span style="padding:8px 14px;border-radius:99px;border:1px solid #DAD6CB;background:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;gap:7px"><span style="width:10px;height:10px;border-radius:99px;background:#2D6BA8"></span>Adults</span>
+    <span style="padding:8px 14px;border-radius:99px;border:1px solid #DAD6CB;background:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;gap:7px"><span style="width:10px;height:10px;border-radius:99px;background:#8A6A00"></span>Food bank</span>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+    <section style="flex:999 1 640px;min-width:0">
+      <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px">
+        <sc-for list="{{weekdays}}" as="w" hint-placeholder-count="7"><div style="font-size:13px;font-weight:700;color:#4A5651;padding:4px 6px">{{w}}</div></sc-for>
+        <sc-for list="{{cells}}" as="c" hint-placeholder-count="35">
+          <div style="{{c.style}}">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:0 2px"><span style="{{c.numStyle}}">{{c.n}}</span><sc-if value="{{c.today}}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:800;color:#14493B">TODAY</span></sc-if></div>
+            <sc-for list="{{c.events}}" as="e" hint-placeholder-count="1">
+              <a href="#" style="{{e.style}}"><span style="font-weight:800">{{e.time}}</span> {{e.name}}<sc-if value="{{e.hasCount}}" hint-placeholder-val="{{ false }}"> · <strong>{{e.count}}</strong></sc-if></a>
+            </sc-for>
+            <sc-if value="{{c.closed}}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#4A5651;padding:0 2px">No session</div></sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <aside style="flex:1 1 300px;min-width:0;background:#fff;border:1px solid #DAD6CB;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box">
+      <div><div style="font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4A5651">Today</div><h2 style="margin:4px 0 0;font-size:24px;font-weight:800">Fri Nov 27</h2></div>
+      <div style="border:1px solid #B7D8CB;background:#E1EFE9;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><strong style="color:#0F4A2A">Growing Up Denman</strong><span style="font-size:13px;font-weight:700;color:#14493B">live</span></div>
+        <div style="color:#14493B;font-size:14px">9:00 – 12:00 · 14 here · 22 expected</div>
+        <a href="Session.dc.html" style="margin-top:6px;min-height:46px;border-radius:10px;background:#1F6B57;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none">Open session</a>
+      </div>
+      <div style="border:1px solid #E7E3D8;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px">
+        <strong>No other sessions today</strong>
+        <span style="font-size:14px;color:#4A5651">Next: Adult Recreation, Sat Nov 28 · 7:00 pm</span>
+      </div>
+      <div style="border-top:1px solid #E7E3D8;padding-top:12px;font-size:14px;color:#4A5651;line-height:1.5">Counts on past days are people who attended (food bank: headcount). Click any session to see who was there.</div>
+    </aside>
+  </div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      gud:  { name: 'Growing Up Denman', bg: '#E1EFE9', fg: '#14493B' },
+      arts: { name: 'Arts and Rec', bg: '#F8E6DA', fg: '#7A3109' },
+      teen: { name: 'Teen Night', bg: '#ECE6F6', fg: '#432C78' },
+      edu:  { name: 'Pottery', bg: '#E0EBF6', fg: '#1B4A78' },
+      rec:  { name: 'Volleyball', bg: '#E0EBF6', fg: '#1B4A78' },
+      food: { name: 'Food bank', bg: '#F3EAC8', fg: '#5F4700' }
+    };
+    // weekday (0 = Sunday) -> sample weekly programs; everything here is sample data
+    const weekly = { 1: [['edu', '6:30p']], 2: [['food', '11a']], 3: [['teen', '6p']], 4: [['arts', '3:15p']], 5: [['gud', '9a']], 6: [['rec', '7p']] };
+    const TODAY = 27;
+    const cells = [];
+    const startDow = 0; // Nov 1, 2026 is a Sunday
+    for (let i = 0; i < startDow; i++) cells.push({ n: '', events: [], style: 'min-height:104px', numStyle: '' });
+    for (let d = 1; d <= 30; d++) {
+      const dow = (startDow + d - 1) % 7;
+      const isToday = d === TODAY;
+      const events = (weekly[dow] || [])
+        .filter(([k]) => k !== 'gud' || d >= 27)
+        .map(([k, t]) => {
+          const p = P[k];
+          const past = d < TODAY;
+          const live = d === TODAY && k === 'gud';
+          const count = live ? '14 here' : (past ? String(8 + ((d * 7 + k.length * 3) % 22)) : '');
+          return {
+            time: t, name: p.name, count, hasCount: !!count,
+            style: 'display:block;padding:5px 7px;border-radius:8px;font-size:12.5px;line-height:1.25;text-decoration:none;background:' + p.bg + ';color:' + p.fg + ';' + (live ? 'box-shadow:0 0 0 2px #1F6B57;' : '')
+          };
+        });
+      cells.push({
+        n: d, events, today: isToday, closed: false,
+        style: 'min-height:104px;border-radius:12px;padding:6px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;' + (isToday ? 'border:2px solid #1F6B57;background:#fff;' : 'border:1px solid #E7E3D8;background:' + (d < TODAY ? '#F3F0E7' : '#FBFAF6') + ';'),
+        numStyle: 'font-size:14px;font-weight:700;color:' + (isToday ? '#14493B' : '#4A5651')
+      });
+    }
+    return { weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], cells };
+  }
+}
+</script>
+</body>
+</html>

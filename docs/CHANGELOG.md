@@ -8,7 +8,19 @@ Sections per release: **Added** (new features), **Changed** (behaviour that work
 
 ## Unreleased
 
-Nothing yet.
+### Changed
+- Coming back the same day no longer uses another punch. Each program runs once a day, so if someone checks out
+  and returns, the app checks them back in for free (even if their punch card or drop-in is now used up). The
+  search list shows "came today, back for free", reports count it as one attendance, and the CSV export has a
+  new "came_back" column.
+
+### Setup
+- Docs moved into `docs/` (HANDOFF, CHANGELOG), with the new redesign plan (`docs/BUILD-PLAN.md`) and screen
+  mockups (`docs/design-mockups/`). The plan was reviewed: preview sign-in, image storage cost, how notes are
+  stored and step order are fixed in it.
+- HANDOFF records the decisions from 2026-11-29: Year Supporter is a season pass for one program, programs are
+  independent, staff use a Chromebook and phones, same-day return is free, and only staff and admins see child
+  and caregiver data.
 
 ## 0.2.0 (2026-11-26): live at dices-checkin.vercel.app
 

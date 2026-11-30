@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Public calendar on dices.ca</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;font-family:'Figtree',system-ui,sans-serif;color:#1E2A26;background:#fff}
+a{color:#1F6B57}a:hover{color:#14493B}
+</style>
+</helmet>
+<div style="min-height:980px;background:#fff;padding:48px 40px 56px;box-sizing:border-box">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+
+  <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end">
+    <div>
+      <h1 style="margin:0;font-size:40px;font-weight:800;letter-spacing:-0.8px">What's on at DICES</h1>
+      <p style="margin:8px 0 0;font-size:18px;color:#4A5651;max-width:620px;line-height:1.5">Pick a program to see when it runs and how to join. Registration and payment are on Zeffy.</p>
+    </div>
+    <div style="display:flex;border:1px solid #B9B4A6;border-radius:12px;overflow:hidden">
+      <span style="padding:11px 20px;background:#1E2A26;color:#fff;font-weight:700">Month</span>
+      <span style="padding:11px 20px;background:#fff;color:#1E2A26;font-weight:600">List</span>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <span style="padding:9px 16px;border-radius:99px;background:#1E2A26;color:#fff;font-weight:700;font-size:15px">All programs</span>
+    <span style="padding:9px 16px;border-radius:99px;border:1px solid #DAD6CB;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:99px;background:#1F6B57"></span>Growing Up Denman</span>
+    <span style="padding:9px 16px;border-radius:99px;border:1px solid #DAD6CB;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:99px;background:#B34E14"></span>After School Arts and Rec</span>
+    <span style="padding:9px 16px;border-radius:99px;border:1px solid #DAD6CB;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:99px;background:#6B4FA3"></span>Teen Night</span>
+    <span style="padding:9px 16px;border-radius:99px;border:1px solid #DAD6CB;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:99px;background:#2D6BA8"></span>Adults</span>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+
+    <section style="flex:999 1 640px;min-width:0">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h2 style="margin:0;font-size:24px;font-weight:800">December 2026</h2>
+        <div style="display:flex;gap:8px">
+          <button aria-label="Previous month" style="width:44px;height:44px;border-radius:10px;border:1px solid #B9B4A6;background:#fff;color:#1E2A26;font-size:20px">‹</button>
+          <button aria-label="Next month" style="width:44px;height:44px;border-radius:10px;border:1px solid #B9B4A6;background:#fff;color:#1E2A26;font-size:20px">›</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px">
+        <sc-for list="{{weekdays}}" as="w" hint-placeholder-count="7"><div style="font-size:13px;font-weight:700;color:#4A5651;padding:4px 6px">{{w}}</div></sc-for>
+        <sc-for list="{{cells}}" as="c" hint-placeholder-count="35">
+          <div style="min-height:104px;border:1px solid #E7E3D8;border-radius:12px;padding:6px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;background:#FBFAF6">
+            <div style="font-size:14px;font-weight:700;color:#4A5651;padding:0 2px">{{c.n}}</div>
+            <sc-for list="{{c.events}}" as="e" hint-placeholder-count="1">
+              <a href="#" style="{{e.style}}"><span style="font-weight:800">{{e.time}}</span> {{e.name}}</a>
+            </sc-for>
+            <sc-if value="{{c.closed}}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#4A5651;padding:0 2px">No session</div></sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <aside style="flex:1 1 320px;min-width:0;border:1px solid #DAD6CB;border-radius:20px;overflow:hidden;box-sizing:border-box;position:sticky;top:16px">
+      <div style="height:8px;background:#1F6B57"></div>
+      <div style="padding:24px;display:flex;flex-direction:column;gap:14px">
+        <div>
+          <span style="font-size:13px;font-weight:700;background:#E1EFE9;color:#14493B;padding:4px 10px;border-radius:99px">Friday, December 4</span>
+          <h2 style="margin:12px 0 4px;font-size:26px;font-weight:800;letter-spacing:-0.4px">Growing Up Denman</h2>
+          <div style="color:#4A5651">9:00 – 12:00 · Community School</div>
+        </div>
+        <p style="margin:0;line-height:1.55;font-size:16px">A caregiver-participation program for children 3 and up. Younger siblings are welcome.</p>
+        <div style="display:flex;flex-direction:column;border:1px solid #E7E3D8;border-radius:14px;overflow:hidden">
+          <div style="display:flex;justify-content:space-between;padding:11px 14px"><span>Drop-in</span><strong>$5</strong></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 14px;border-top:1px solid #E7E3D8"><span>10-session punch card</span><strong>$40</strong></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 14px;border-top:1px solid #E7E3D8"><span>Year Supporter</span><strong>$175</strong></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 14px;border-top:1px solid #E7E3D8"><span>Pay what you can</span><strong>$0 and up</strong></div>
+        </div>
+        <a href="#" style="min-height:54px;border-radius:12px;background:#1F6B57;color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;text-decoration:none">Register on Zeffy ↗</a>
+        <a href="#" style="min-height:48px;border-radius:12px;border:1px solid #B9B4A6;color:#1E2A26;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none">Read more about this program</a>
+        <p style="margin:0;font-size:13px;color:#4A5651;line-height:1.45">Growing Up Denman runs Fridays through June 25. Times for the other programs are samples.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      gud:  { name: 'Growing Up Denman', bg: '#E1EFE9', fg: '#14493B' },
+      arts: { name: 'Arts and Rec', bg: '#F8E6DA', fg: '#7A3109' },
+      teen: { name: 'Teen Night', bg: '#ECE6F6', fg: '#432C78' },
+      edu:  { name: 'Pottery', bg: '#E0EBF6', fg: '#1B4A78' },
+      rec:  { name: 'Volleyball', bg: '#E0EBF6', fg: '#1B4A78' }
+    };
+    // weekday (0 = Sunday) -> sample weekly programs
+    const weekly = { 1: [['edu', '6:30p']], 3: [['teen', '6p']], 4: [['arts', '3:15p']], 5: [['gud', '9a']], 6: [['rec', '7p']] };
+    const skip = { 23: true, 25: true, 28: true, 30: true };
+    const mk = (key, time, selected) => {
+      const p = P[key];
+      const ring = selected ? 'box-shadow:0 0 0 2px #1F6B57;' : '';
+      return { time, name: p.name, style: 'display:block;padding:5px 7px;border-radius:8px;font-size:12.5px;line-height:1.25;text-decoration:none;background:' + p.bg + ';color:' + p.fg + ';' + ring };
+    };
+    const cells = [];
+    const startDow = 2; // Dec 1, 2026 is a Tuesday
+    for (let i = 0; i < startDow; i++) cells.push({ n: '', events: [], closed: false });
+    for (let d = 1; d <= 31; d++) {
+      const dow = (startDow + d - 1) % 7;
+      const closed = !!skip[d] && !!weekly[dow];
+      const events = closed ? [] : (weekly[dow] || []).map(([k, t]) => mk(k, t, d === 4 && k === 'gud'));
+      cells.push({ n: d, events, closed });
+    }
+    return { weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], cells };
+  }
+}
+</script>
+</body>
+</html>

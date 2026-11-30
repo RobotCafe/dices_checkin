@@ -1,0 +1,104 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-29T16:55:00Z"
+  },
+  "title": "DICES check-in: design mockups",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 840,
+      "title": "1. Today (Chromebook)",
+      "expand": "fill",
+      "is_interactive": false
+    },
+    "Session.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 880,
+      "title": "2. Session: check-in and check-out (Chromebook)",
+      "expand": "fill"
+    },
+    "SessionPhone.dc.html": {
+      "x": 2720,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "3. Session on a phone"
+    },
+    "ChildInfo.dc.html": {
+      "x": 3190,
+      "y": 0,
+      "w": 460,
+      "h": 940,
+      "title": "6. Info panel: opens over the session screen"
+    },
+    "Program.dc.html": {
+      "x": 0,
+      "y": 1000,
+      "w": 1280,
+      "h": 940,
+      "title": "4. Program page with side panel and calendar",
+      "expand": "fill"
+    },
+    "PublicCalendar.dc.html": {
+      "x": 1360,
+      "y": 1000,
+      "w": 1280,
+      "h": 980,
+      "title": "5. Public calendar on dices.ca",
+      "expand": "fill"
+    },
+    "ChildInfoPhone.dc.html": {
+      "x": 3730,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "7. Info panel on a phone (slides up)"
+    },
+    "Calendar.dc.html": {
+      "x": 2720,
+      "y": 1000,
+      "w": 1280,
+      "h": 940,
+      "title": "8. Calendar tab: all programs",
+      "expand": "fill"
+    },
+    "PublicCalendarPhone.dc.html": {
+      "x": 4080,
+      "y": 1000,
+      "w": 390,
+      "h": 844,
+      "title": "9. Public calendar on a phone"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Session.dc.html",
+    "SessionPhone.dc.html",
+    "ChildInfo.dc.html",
+    "ChildInfoPhone.dc.html",
+    "Program.dc.html",
+    "PublicCalendar.dc.html",
+    "Calendar.dc.html",
+    "PublicCalendarPhone.dc.html"
+  ],
+  "notes": {
+    "t1": {
+      "x": 0,
+      "y": -260,
+      "text": "DICES check-in: app and public calendar",
+      "kind": "title1",
+      "maxW": 4470
+    }
+  },
+  "designSystems": []
+}

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Today</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;font-family:'Figtree',system-ui,sans-serif;color:#1E2A26;background:#F6F4EE}
+a{color:#1F6B57}a:hover{color:#14493B}
+</style>
+</helmet>
+<div style="min-height:800px;background:#F6F4EE;display:flex;flex-direction:column">
+
+<header style="background:#fff;border-bottom:1px solid #DAD6CB;padding:12px 32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+  <div style="display:flex;align-items:center;gap:28px;flex-wrap:wrap">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:36px;height:36px;border-radius:10px;background:#1F6B57;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center">D</div>
+      <strong style="font-size:18px">DICES check-in</strong>
+    </div>
+    <nav style="display:flex;gap:6px;flex-wrap:wrap">
+      <a href="#" style="padding:10px 16px;border-radius:10px;background:#E1EFE9;color:#14493B;font-weight:700;text-decoration:none">Today</a>
+      <a href="#" style="padding:10px 16px;border-radius:10px;color:#1E2A26;font-weight:600;text-decoration:none">Programs</a>
+      <a href="#" style="padding:10px 16px;border-radius:10px;color:#1E2A26;font-weight:600;text-decoration:none">Calendar</a>
+      <a href="#" style="padding:10px 16px;border-radius:10px;color:#1E2A26;font-weight:600;text-decoration:none">People</a>
+      <a href="#" style="padding:10px 16px;border-radius:10px;color:#1E2A26;font-weight:600;text-decoration:none">Reports</a>
+    </nav>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <div style="text-align:right;line-height:1.25">
+      <div style="font-weight:700">Alex Morgan</div>
+      <div style="font-size:13px;color:#5A6862;display:flex;gap:6px;align-items:center;justify-content:flex-end"><span style="width:8px;height:8px;border-radius:99px;background:#1F7A4D;display:inline-block"></span>Signed in · Admin</div>
+    </div>
+    <div style="width:44px;height:44px;border-radius:99px;background:#1F6B57;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center" aria-hidden="true">AM</div>
+    <button style="min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #B9B4A6;background:#fff;color:#1E2A26;font:600 15px 'Figtree',sans-serif">Sign out</button>
+  </div>
+</header>
+
+<main style="padding:32px;max-width:1216px;width:100%;box-sizing:border-box;margin:0 auto;display:flex;flex-direction:column;gap:28px">
+  <div>
+    <h1 style="margin:0;font-size:34px;font-weight:800;letter-spacing:-0.5px">Friday, November 27</h1>
+    <p style="margin:6px 0 0;font-size:17px;color:#5A6862">3 programs running today. Tap one to open its session.</p>
+  </div>
+
+  <section style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+
+    <article style="background:#fff;border:1px solid #DAD6CB;border-radius:18px;overflow:hidden;display:flex;flex-direction:column">
+      <div style="height:8px;background:#1F6B57"></div>
+      <div style="padding:22px;display:flex;flex-direction:column;gap:16px;flex:1">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+          <div>
+            <h2 style="margin:0;font-size:22px;font-weight:800">Growing Up Denman</h2>
+            <div style="color:#5A6862;margin-top:4px">9:00 – 12:00 · Community School</div>
+          </div>
+          <span style="font-size:13px;font-weight:700;background:#E1EFE9;color:#14493B;padding:4px 10px;border-radius:99px">Open now</span>
+        </div>
+        <div style="display:flex;gap:24px;align-items:flex-end">
+          <div><div style="font-size:52px;font-weight:800;line-height:1">14</div><div style="color:#5A6862;font-size:15px">here now</div></div>
+          <div><div style="font-size:30px;font-weight:700;line-height:1;color:#5A6862">22</div><div style="color:#5A6862;font-size:15px">expected</div></div>
+        </div>
+        <div style="height:10px;border-radius:99px;background:#E7E3D8"><div style="width:64%;height:10px;border-radius:99px;background:#1F6B57"></div></div>
+        <div style="color:#5A6862;font-size:15px">3 punch cards running low</div>
+        <a href="Session.dc.html" style="margin-top:auto;min-height:52px;border-radius:12px;background:#1F6B57;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;text-decoration:none">Open session</a>
+      </div>
+    </article>
+
+    <article style="background:#fff;border:1px solid #DAD6CB;border-radius:18px;overflow:hidden;display:flex;flex-direction:column">
+      <div style="height:8px;background:#B34E14"></div>
+      <div style="padding:22px;display:flex;flex-direction:column;gap:16px;flex:1">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+          <div>
+            <h2 style="margin:0;font-size:22px;font-weight:800">After School Arts and Rec</h2>
+            <div style="color:#5A6862;margin-top:4px">3:15 – 5:00 · Community School</div>
+          </div>
+          <span style="font-size:13px;font-weight:700;background:#EEE9DD;color:#4A5651;padding:4px 10px;border-radius:99px">Starts in 5 h</span>
+        </div>
+        <div style="display:flex;gap:24px;align-items:flex-end">
+          <div><div style="font-size:52px;font-weight:800;line-height:1">0</div><div style="color:#5A6862;font-size:15px">here now</div></div>
+          <div><div style="font-size:30px;font-weight:700;line-height:1;color:#5A6862">18</div><div style="color:#5A6862;font-size:15px">expected</div></div>
+        </div>
+        <div style="height:10px;border-radius:99px;background:#E7E3D8"></div>
+        <div style="color:#5A6862;font-size:15px">Lead: Sam Taylor</div>
+        <a href="#" style="margin-top:auto;min-height:52px;border-radius:12px;border:2px solid #1F6B57;color:#14493B;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;text-decoration:none">Open session</a>
+      </div>
+    </article>
+
+    <article style="background:#fff;border:1px solid #DAD6CB;border-radius:18px;overflow:hidden;display:flex;flex-direction:column">
+      <div style="height:8px;background:#8A6A00"></div>
+      <div style="padding:22px;display:flex;flex-direction:column;gap:16px;flex:1">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+          <div>
+            <h2 style="margin:0;font-size:22px;font-weight:800">Food bank</h2>
+            <div style="color:#5A6862;margin-top:4px">11:00 – 1:00 · Headcount only, no names</div>
+          </div>
+          <span style="font-size:13px;font-weight:700;background:#E1EFE9;color:#14493B;padding:4px 10px;border-radius:99px">Open now</span>
+        </div>
+        <div><div style="font-size:52px;font-weight:800;line-height:1">31</div><div style="color:#5A6862;font-size:15px">people today</div></div>
+        <div style="display:flex;gap:12px;margin-top:auto">
+          <button style="min-height:52px;width:84px;border-radius:12px;border:1px solid #B9B4A6;background:#fff;color:#1E2A26;font:700 20px 'Figtree',sans-serif">−1</button>
+          <button style="min-height:52px;flex:1;border-radius:12px;border:0;background:#1F6B57;color:#fff;font:700 20px 'Figtree',sans-serif">+1</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px">
+    <div style="background:#fff;border:1px solid #DAD6CB;border-radius:18px;padding:22px">
+      <h2 style="margin:0 0 14px;font-size:19px;font-weight:800">Coming up this week</h2>
+      <div style="display:flex;flex-direction:column">
+        <div style="display:flex;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #E7E3D8"><strong style="width:92px">Sat Nov 28</strong><span style="flex:1">Adult Recreation: volleyball</span><span style="color:#5A6862">7:00 – 9:00 pm</span></div>
+        <div style="display:flex;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #E7E3D8"><strong style="width:92px">Mon Nov 30</strong><span style="flex:1">Adult Education: pottery</span><span style="color:#5A6862">6:30 – 8:30 pm</span></div>
+        <div style="display:flex;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #E7E3D8"><strong style="width:92px">Wed Dec 2</strong><span style="flex:1">Teen Night</span><span style="color:#5A6862">6:00 – 9:00 pm</span></div>
+      </div>
+    </div>
+    <div style="background:#fff;border:1px solid #DAD6CB;border-radius:18px;padding:22px">
+      <h2 style="margin:0 0 4px;font-size:19px;font-weight:800">Needs attention</h2>
+      <p style="margin:0 0 14px;color:#5A6862;font-size:14px">Only admins see this.</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:12px;background:#FCEBC8;color:#5C3800;font-weight:600;text-decoration:none"><span>2 payments need review</span><span aria-hidden="true">›</span></a>
+        <a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:12px;background:#F9DDDA;color:#7A1F1F;font-weight:600;text-decoration:none"><span>1 override to follow up</span><span aria-hidden="true">›</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

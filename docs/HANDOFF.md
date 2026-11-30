@@ -1,7 +1,8 @@
 # Handoff: DICES check-in
 
 Written 2026-11-26 from a claude.ai chat, for Claude Code; updated at the end of the first Claude Code session
-(2026-11-26, late evening), when the app went live. Owner: Nicolas (Denman Island, BC), who runs this for
+(2026-11-26, late evening), when the app went live, and on 2026-11-29 when the redesign plan arrived (docs now
+live in `docs/`; the next body of work is `docs/BUILD-PLAN.md`). Owner: Nicolas (Denman Island, BC), who runs this for
 DICES (Denman Island Community Education Society, a registered charity). He builds in Next.js + Firebase and has a
 similar app, GreenRaven Ops, to match in style (master admin plus staff invites).
 
@@ -19,11 +20,21 @@ Programs like Growing Up Denman had no way to collect payment at registration or
 
 ## Decisions already made (don't re-ask)
 - Payments via Zeffy only. Cash/e-transfer = Zeffy manual payment (Payments > Add payment > Add manually).
-- Tiers (Growing Up Denman): Drop-in $5, Punch card 10 sessions $40, Year Supporter (donation-flavoured, no refunds),
-  Pay what you can ($0 ticket, also used for subsidy). Sessions are Fridays 9:00 am, Nov 27 2026 to Jun 25 2027.
-- **A punch card belongs to one program.**
+- Tiers (Growing Up Denman): Drop-in $5, Punch card 10 sessions $40, Year Supporter, Pay what you can ($0 ticket,
+  also used for subsidy). Sessions are Fridays 9:00 am, Nov 27 2026 to Jun 25 2027.
+- **Year Supporter** is a season pass for one specific program (`kind: "season"`), not an all-programs pass. It is
+  really a way for families who want to give more to pay extra without making a separate donation; no refunds.
+  Treat it like any season pass at check-in.
+- **A punch card belongs to one program.** Programs are simple: each has its own passes, schedule and Zeffy
+  campaign; nothing is shared across programs. Keep the program screens simple to match.
+- Devices: staff use a **Chromebook** (main, wide screen) and **their own phones**. (Earlier notes said "tablet".)
 - One punch per person per visit, **except under age 3 (per-program rule, `freeUnderAge`)**: they use no punch but
   still need a valid pass.
+- **Coming back the same day is free** (decided 2026-11-29): each program runs once a day, so a person who checks
+  out and returns that day gets a new visit with `returnOf` = the day's first visit, `punchCost` 0 and no pass
+  check. Reports count it as one attendance.
+- **Who sees child and caregiver data:** only signed-in staff and admins (program leads only for their programs).
+  Nothing personal on public pages, in URLs or in logs. This is what `firestore.rules` already enforces.
 - Check-in **and** check-out are recorded. "Close session" checks out everyone left, flagged as automatic.
 - Duplicate people can be merged (admin). Staff-only login: one master admin, staff by invite (Google sign-in).
   Invited staff can be limited to specific programs (program leads).
@@ -34,7 +45,7 @@ Programs like Growing Up Denman had no way to collect payment at registration or
 - Product name: "DICES check-in"; repo `dices_checkin`.
 
 ## State of the code (all in this repo)
-Built, tested and deployed. Tests: `npm test` (22 unit), `npm run test:rules` (17 on the Firestore emulator:
+Built, tested and deployed. Tests: `npm test` (24 unit), `npm run test:rules` (17 on the Firestore emulator:
 security rules and the Zeffy webhook; needs Java, which is installed), `npm run typecheck`, `npm run build` (needs
 the `NEXT_PUBLIC_FIREBASE_*` vars, which `.env.local` now has). **Production data is real from now on:** test
 against the emulator, not the live project, and never write test records into the live Firestore.
@@ -53,14 +64,15 @@ against the emulator, not the live project, and never write test records into th
   program found by Zeffy campaign id; idempotent per payment id (transactional claim); stores the raw payload in
   `payments/` and flags problems for review; refunds and disputes looked up through the API and flagged; other
   events kept in `webhookEvents/`.
-- `src/app/page.tsx` (check-in/out, program picker remembered per tablet, headcount counter),
+- `src/app/page.tsx` (check-in/out, program picker remembered per device, headcount counter; replaced by the Today screen and
+  `/session/[programId]` in BUILD-PLAN step 1),
   `src/app/admin/page.tsx` (staff and scopes, programs editor, merge people, payments needing review),
   `src/app/reports/page.tsx` (usage per program, CSV export). `src/gate.tsx` is the auth gate.
 - `firestore.rules`: staff = verified Google email with a doc in `staff/{email}`; admin sees all; program leads
   limited by `programIds`; headcount docs accept only their own fields; a visit is checked out once; payments and
   webhookEvents readable by admin only.
 - `scripts/seed-admin.ts`: creates the master admin and an example Growing Up Denman program.
-- Offline: Firestore persistent local cache is enabled in `src/lib/firebase.ts` (not yet tested on a tablet).
+- Offline: Firestore persistent local cache is enabled in `src/lib/firebase.ts` (not yet tested on the Chromebook or a phone).
 
 ## What is unverified or known-weak (check these first)
 1. **Zeffy payload shape: documented, not yet seen live.** Zeffy's API reference is https://api.zeffy.com/api/docs
@@ -83,8 +95,7 @@ against the emulator, not the live project, and never write test records into th
 4. Firestore rules are tested on the emulator (`test/rules.test.ts`), including program-lead scoping. The two
    composite indexes are declared; the emulator doesn't enforce indexes, so watch for index errors on first real use.
 5. Revenue and break-even reporting is not built (only usage). Voiding a visit has a rule but no UI.
-6. Open decisions: a person who checks out and comes back the same day uses another punch (intended?); the raw
-   Zeffy payload in `payments/` keeps every answer (include it in the retention decision); a refund is flagged for
+6. Open decisions: the raw Zeffy payload in `payments/` keeps every answer (include it in the retention decision); a refund is flagged for
    review but its passes are not voided automatically (decide whether they should be).
 
 ## Zeffy facts (read via the official Zeffy connector, read-only; nothing was changed)
@@ -124,6 +135,9 @@ connector in Claude Code; Vercel and Zeffy (read-only) connectors are available.
 - Environment (production and preview): `NEXT_PUBLIC_FIREBASE_API_KEY` / `_AUTH_DOMAIN` / `_PROJECT_ID` / `_APP_ID`
   (public config), `FIREBASE_SERVICE_ACCOUNT_B64`, `ZEFFY_WEBHOOK_TOKEN`, `ZEFFY_WEBHOOK_SECRET`, `ZEFFY_API_KEY`
   (secrets). Add new ones with `vercel env add NAME --environment production --type secret` (and preview).
+- Preview deployments use the **same live Firebase project** as production, and Google sign-in only works on
+  domains listed in Firebase (no wildcards), so random per-branch preview URLs can't sign in. See BUILD-PLAN
+  section 0 for the `staging` branch approach.
 - Custom domain checkin.dices.ca is added to the project but **not live**: it needs a CNAME `checkin` ->
   `bb718682fe4611b9.vercel-dns-017.com` at Canadian Web Hosting (dices.ca's DNS host; Nicolas is finding the
   login). Don't move the nameservers to Vercel: that would break the WordPress site and email.
@@ -145,17 +159,25 @@ If Google auth suddenly says "expired" or "invalid credentials", check the clock
    the check-in screen. Adjust `zeffy.ts` if the live data differs from the docs (birth date questions, dietary).
 2. Find out whether manual cash/e-transfer payments fire `payment.completed`; if not, add a scheduled poll of
    `GET /v1/payments?type=manual` (limit=100; rate limit is 100 requests/minute per organization).
-3. CNAME for checkin.dices.ca, then the authorized domain in Firebase and the Zeffy webhook URL.
-4. Try it on the actual tablet: offline check-in, large tap targets, program memory.
-5. Revenue and break-even per program (inputs: cost per session, revenue from passes) and a visit-void screen;
+3. **Redesign: follow `docs/BUILD-PLAN.md`** (login screen and program images, then Today + session pages,
+   session restyle and info panel, phone layouts, calendar, program page, public calendar for dices.ca). Mockups are
+   in `docs/design-mockups/` (open the `.dc.html` files in a browser). Ask the plan's open questions before the
+   step that needs them.
+4. CNAME for checkin.dices.ca, then the authorized domain in Firebase and the Zeffy webhook URL (the public
+   calendar step needs it).
+5. Try it on the Chromebook and a phone: offline check-in, large tap targets.
+6. Revenue and break-even per program (inputs: cost per session, revenue from passes) and a visit-void screen;
    decide what happens to passes on a refund.
-6. Retention/cleanup of children's records after each season; make it an installable PWA.
+7. Retention/cleanup of children's records after each season; make it an installable PWA.
 
 ## Related material
 - Claude Doc "Growing Up Denman: Break-Even and Program Metrics": https://claude.ai/artifact/KwXTcDxdmvaNLSwxGiQAns
   (pricing, break-even method: at about $4.50 per visit, $100/$150/$200 per Friday needs 22/33/44 kids; tier copy;
   thank-you email copy; a "Check-in app: design draft" section that predates the multi-program refactor).
-- `CHANGELOG.md`: what changed and when, in plain language. Keep it updated with every change (see CLAUDE.md).
+- `docs/BUILD-PLAN.md`: the redesign, step by step (written with Claude Desktop, 2026-11-29, reviewed in Claude Code).
+- `docs/design-mockups/`: nine screen mockups (plain HTML/CSS with sample data) from the Claude Design canvas
+  "DICES check-in: design mockups". They reference a `support.js` that isn't included; they still render.
+- `docs/CHANGELOG.md`: what changed and when, in plain language. Keep it updated with every change (see CLAUDE.md).
 - Zeffy API reference: https://api.zeffy.com/api/docs (rate limits, webhook events and signatures, Payment schema).
 
 ## Conventions

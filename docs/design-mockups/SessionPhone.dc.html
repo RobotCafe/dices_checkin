@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Session on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;font-family:'Figtree',system-ui,sans-serif;color:#1E2A26;background:#F6F4EE}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F6F4EE;display:flex;flex-direction:column;overflow:hidden">
+
+<header style="background:#fff;border-bottom:1px solid #DAD6CB;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+  <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:#E1EFE9;border:1px solid #B7D8CB;min-width:0">
+    <span style="width:10px;height:10px;border-radius:99px;background:#1F6B57;display:inline-block;flex:none"></span>
+    <strong style="font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Growing Up Denman</strong>
+    <span aria-hidden="true" style="color:#14493B">▾</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px">
+    <div style="text-align:right;line-height:1.2"><div style="font-size:13px;font-weight:700">Sam T.</div><div style="font-size:11px;color:#4A5651;display:flex;gap:4px;align-items:center;justify-content:flex-end"><span style="width:7px;height:7px;border-radius:99px;background:#1F7A4D;display:inline-block"></span>Signed in</div></div>
+    <div style="width:40px;height:40px;border-radius:99px;background:#6B4FA3;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center" aria-hidden="true">ST</div>
+  </div>
+</header>
+
+<div style="padding:16px;display:flex;flex-direction:column;gap:12px;flex:1;overflow:hidden">
+  <div>
+    <div style="font-size:20px;font-weight:800;letter-spacing:-0.3px">Fri Nov 27 · 9:00 – 12:00</div>
+    <div style="color:#4A5651;font-size:15px;margin-top:2px"><strong style="color:#1E2A26">14 here</strong> · 22 expected</div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #1F6B57;border-radius:14px;padding:0 14px;min-height:56px">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F6B57" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <label for="q" style="position:absolute;left:-9999px">Search by child or caregiver</label>
+    <input id="q" value="ad" style="flex:1;border:0;outline:0;font:600 20px 'Figtree',sans-serif;color:#1E2A26;background:transparent;min-width:0">
+  </div>
+
+  <div style="background:#DDF1E5;border:1px solid #A9D6BC;color:#0F4A2A;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:15px"><strong>Bo checked in · 6 left</strong><strong>Undo</strong></div>
+
+  <article style="background:#fff;border:1px solid #DAD6CB;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px">
+    <div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="font-size:19px">Ada L.</strong><span style="font-size:13px;font-weight:700;background:#DDF1E5;color:#0F4A2A;padding:3px 9px;border-radius:99px">Punch card · 7 left</span></div><div style="color:#4A5651;font-size:14px;margin-top:2px">Caregiver Priya L.</div></div>
+    <div style="display:flex;gap:8px"><a href="ChildInfoPhone.dc.html" aria-label="Info about Ada L." style="flex:none;width:52px;height:52px;border-radius:12px;border:1px solid #B9B4A6;background:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E2A26" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></a><button style="flex:1;min-height:52px;border-radius:12px;border:0;background:#1F6B57;color:#fff;font:700 18px 'Figtree',sans-serif">Check in</button></div>
+  </article>
+
+  <article style="background:#fff;border:1px solid #DAD6CB;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px">
+    <div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="font-size:19px">Adam K.</strong><span style="font-size:13px;font-weight:700;background:#F9DDDA;color:#7A1F1F;padding:3px 9px;border-radius:99px">No valid pass</span></div><div style="color:#4A5651;font-size:14px;margin-top:2px">Punch card used up · Caregiver Jo K.</div></div>
+    <div style="display:flex;gap:8px"><a href="ChildInfoPhone.dc.html" aria-label="Info about Adam K." style="flex:none;width:52px;height:52px;border-radius:12px;border:1px solid #B9B4A6;background:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E2A26" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></a><button style="flex:1;min-height:52px;border-radius:12px;border:2px solid #7A1F1F;background:#fff;color:#7A1F1F;font:700 17px 'Figtree',sans-serif">Override…</button></div>
+  </article>
+
+  <article style="background:#fff;border:1px solid #DAD6CB;border-radius:14px;padding:14px;display:flex;align-items:center;gap:10px;justify-content:space-between">
+    <div><strong style="font-size:19px">Adeline R.</strong><div style="color:#4A5651;font-size:14px;margin-top:2px">Year pass · here since 9:04</div></div>
+    <div style="display:flex;gap:8px;flex:none"><a href="ChildInfoPhone.dc.html" aria-label="Info about Adeline R." style="flex:none;width:48px;height:48px;border-radius:12px;border:1px solid #B9B4A6;background:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E2A26" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></a><button style="min-height:48px;padding:0 18px;border-radius:12px;border:1px solid #B9B4A6;background:#fff;color:#1E2A26;font:700 16px 'Figtree',sans-serif">Check out</button></div>
+  </article>
+</div>
+
+<nav style="background:#fff;border-top:1px solid #DAD6CB;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 8px 14px">
+  <a href="#" style="min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#14493B;font-weight:800;font-size:13px;text-decoration:none"><span style="width:56px;height:30px;border-radius:99px;background:#E1EFE9;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14493B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>Check in</a>
+  <a href="#" style="min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#1E2A26;font-weight:600;font-size:13px;text-decoration:none"><span style="width:56px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px">14</span>Here now</a>
+  <a href="#" style="min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#1E2A26;font-weight:600;font-size:13px;text-decoration:none"><span style="width:56px;height:30px;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2A26" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>Calendar</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

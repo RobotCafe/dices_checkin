@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Program page with calendar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;font-family:'Figtree',system-ui,sans-serif;color:#1E2A26;background:#F6F4EE}
+a{color:#1F6B57}a:hover{color:#14493B}
+</style>
+</helmet>
+<div style="min-height:940px;background:#F6F4EE;display:flex;flex-direction:column">
+
+<header style="background:#fff;border-bottom:1px solid #DAD6CB;padding:12px 32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+  <div style="display:flex;align-items:center;gap:28px;flex-wrap:wrap">
+    <div style="display:flex;align-items:center;gap:10px"><div style="width:36px;height:36px;border-radius:10px;background:#1F6B57;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center">D</div><strong style="font-size:18px">DICES check-in</strong></div>
+    <nav style="display:flex;gap:6px;flex-wrap:wrap">
+      <a href="Main.dc.html" style="padding:10px 16px;border-radius:10px;color:#1E2A26;font-weight:600;text-decoration:none">Today</a>
+      <a href="#" style="padding:10px 16px;border-radius:10px;background:#E1EFE9;color:#14493B;font-weight:700;text-decoration:none">Programs</a>
+      <a href="#" style="padding:10px 16px;border-radius:10px;color:#1E2A26;font-weight:600;text-decoration:none">Calendar</a>
+      <a href="#" style="padding:10px 16px;border-radius:10px;color:#1E2A26;font-weight:600;text-decoration:none">People</a>
+      <a href="#" style="padding:10px 16px;border-radius:10px;color:#1E2A26;font-weight:600;text-decoration:none">Reports</a>
+    </nav>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <div style="text-align:right;line-height:1.25"><div style="font-weight:700">Alex Morgan</div><div style="font-size:13px;color:#4A5651;display:flex;gap:6px;align-items:center;justify-content:flex-end"><span style="width:8px;height:8px;border-radius:99px;background:#1F7A4D;display:inline-block"></span>Signed in · Admin</div></div>
+    <div style="width:44px;height:44px;border-radius:99px;background:#1F6B57;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center" aria-hidden="true">AM</div>
+  </div>
+</header>
+
+<div style="display:flex;flex-wrap:wrap;flex:1;align-items:stretch">
+
+  <aside style="flex:0 0 260px;background:#fff;border-right:1px solid #DAD6CB;padding:20px 14px;box-sizing:border-box">
+    <div style="font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4A5651;padding:0 12px 8px">Programs</div>
+    <nav style="display:flex;flex-direction:column;gap:2px">
+      <a href="#" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;background:#E1EFE9;color:#14493B;font-weight:800;text-decoration:none"><span style="width:12px;height:12px;border-radius:99px;background:#1F6B57"></span>Growing Up Denman</a>
+      <a href="#" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;color:#1E2A26;font-weight:600;text-decoration:none"><span style="width:12px;height:12px;border-radius:99px;background:#B34E14"></span>After School Arts and Rec</a>
+      <a href="#" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;color:#1E2A26;font-weight:600;text-decoration:none"><span style="width:12px;height:12px;border-radius:99px;background:#2D6BA8"></span>Adult Education</a>
+      <a href="#" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;color:#1E2A26;font-weight:600;text-decoration:none"><span style="width:12px;height:12px;border-radius:99px;background:#2D6BA8"></span>Adult Recreation</a>
+      <a href="#" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;color:#1E2A26;font-weight:600;text-decoration:none"><span style="width:12px;height:12px;border-radius:99px;background:#6B4FA3"></span>Teen Night</a>
+      <a href="#" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;color:#1E2A26;font-weight:600;text-decoration:none"><span style="width:12px;height:12px;border-radius:99px;background:#8A6A00"></span>Food bank</a>
+      <a href="#" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;color:#1E2A26;font-weight:600;text-decoration:none"><span style="width:12px;height:12px;border-radius:99px;background:#8A6A00"></span>Holiday hampers</a>
+    </nav>
+    <a href="#" style="margin-top:14px;display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:10px;border:1px dashed #B9B4A6;color:#14493B;font-weight:700;text-decoration:none">+ Add a program</a>
+    <p style="margin:14px 12px 0;font-size:13px;line-height:1.4;color:#4A5651">Program leads only see their own programs here.</p>
+  </aside>
+
+  <main style="flex:999 1 640px;min-width:0;padding:28px 32px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box">
+    <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h1 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-0.5px">Growing Up Denman</h1><span style="font-size:13px;font-weight:700;background:#E1EFE9;color:#14493B;padding:4px 10px;border-radius:99px">Tracked</span></div>
+        <p style="margin:6px 0 0;color:#4A5651;font-size:16px;line-height:1.5">Fridays 9:00 – 12:00 · Nov 27 – Jun 25 · 25 sessions<br>Skips Dec 25, Jan 1, Mar 19, Mar 26 and May 21</p>
+      </div>
+      <div style="display:flex;gap:10px">
+        <a href="Session.dc.html" style="min-height:48px;padding:0 20px;border-radius:12px;background:#1F6B57;color:#fff;font-weight:700;display:flex;align-items:center;text-decoration:none">Open session</a>
+        <a href="#" style="min-height:48px;padding:0 18px;border-radius:12px;border:1px solid #B9B4A6;background:#fff;color:#1E2A26;font-weight:600;display:flex;align-items:center;text-decoration:none">Edit schedule</a>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:4px;border-bottom:1px solid #DAD6CB;overflow-x:auto">
+      <a href="#" style="padding:12px 18px;color:#4A5651;font-weight:600;text-decoration:none">Overview</a>
+      <a href="#" style="padding:12px 18px;color:#4A5651;font-weight:600;text-decoration:none">People</a>
+      <a href="#" style="padding:12px 18px;color:#4A5651;font-weight:600;text-decoration:none">Passes</a>
+      <a href="#" style="padding:12px 18px;color:#14493B;font-weight:800;text-decoration:none;border-bottom:3px solid #1F6B57">Sessions</a>
+      <a href="#" style="padding:12px 18px;color:#4A5651;font-weight:600;text-decoration:none">Settings</a>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+      <section style="flex:999 1 560px;min-width:0;background:#fff;border:1px solid #DAD6CB;border-radius:18px;padding:22px;display:flex;flex-wrap:wrap;gap:28px;box-sizing:border-box">
+        <sc-for list="{{months}}" as="m" hint-placeholder-count="2">
+          <div style="flex:1 1 260px;min-width:0">
+            <h2 style="margin:0 0 12px;font-size:19px;font-weight:800">{{m.label}}</h2>
+            <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center">
+              <sc-for list="{{weekdays}}" as="w" hint-placeholder-count="7"><div style="font-size:12px;font-weight:700;color:#4A5651;padding:4px 0">{{w}}</div></sc-for>
+              <sc-for list="{{m.cells}}" as="c" hint-placeholder-count="35">
+                <sc-if value="{{c.blank}}" hint-placeholder-val="{{ false }}"><div style="height:46px"></div></sc-if>
+                <sc-if value="{{c.plain}}" hint-placeholder-val="{{ true }}"><div style="height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#4A5651;font-size:15px">{{c.n}}</div></sc-if>
+                <sc-if value="{{c.live}}" hint-placeholder-val="{{ false }}"><div style="height:46px;border-radius:10px;background:#1F6B57;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;box-shadow:0 0 0 3px #B7D8CB"><span style="font-weight:800">{{c.n}}</span><span style="font-size:11px;font-weight:700">live</span></div></sc-if>
+                <sc-if value="{{c.session}}" hint-placeholder-val="{{ false }}"><div style="height:46px;border-radius:10px;background:#E1EFE9;border:1px solid #B7D8CB;color:#14493B;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1"><span style="font-weight:800">{{c.n}}</span><span style="font-size:11px;font-weight:600">session</span></div></sc-if>
+                <sc-if value="{{c.none}}" hint-placeholder-val="{{ false }}"><div style="height:46px;border-radius:10px;background:repeating-linear-gradient(135deg,#EEE9DD,#EEE9DD 6px,#E4DFD1 6px,#E4DFD1 12px);color:#4A5651;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1"><span style="font-weight:700">{{c.n}}</span><span style="font-size:11px;font-weight:600">no session</span></div></sc-if>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </section>
+
+      <aside style="flex:1 1 280px;min-width:0;background:#fff;border:1px solid #DAD6CB;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
+        <div><div style="font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4A5651">Selected day</div><h2 style="margin:4px 0 0;font-size:22px;font-weight:800">Fri Nov 27</h2></div>
+        <div style="display:flex;gap:20px"><div><div style="font-size:40px;font-weight:800;line-height:1">14</div><div style="font-size:14px;color:#4A5651">here now</div></div><div><div style="font-size:40px;font-weight:800;line-height:1;color:#4A5651">22</div><div style="font-size:14px;color:#4A5651">expected</div></div></div>
+        <div style="display:flex;flex-direction:column">
+          <div style="display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #E7E3D8"><span>Adeline R.</span><span style="color:#4A5651">in 9:04</span></div>
+          <div style="display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #E7E3D8"><span>Bo L.</span><span style="color:#4A5651">in 9:11</span></div>
+          <div style="display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #E7E3D8"><span>Cleo M. <strong style="color:#7A1F1F;font-size:13px">override</strong></span><span style="color:#4A5651">in 9:12</span></div>
+          <div style="padding:9px 0;border-top:1px solid #E7E3D8;color:#4A5651">+ 11 more · <a href="#">see all</a></div>
+        </div>
+        <a href="#" style="min-height:46px;border-radius:12px;border:1px solid #B9B4A6;background:#fff;color:#1E2A26;font-weight:600;display:flex;align-items:center;justify-content:center;text-decoration:none">Export attendance (CSV)</a>
+      </aside>
+    </div>
+  </main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const build = (label, startDow, days, marks) => {
+      const cells = [];
+      for (let i = 0; i < startDow; i++) cells.push({ blank: true });
+      for (let d = 1; d <= days; d++) {
+        const k = marks[d];
+        cells.push({ n: d, live: k === 'live', session: k === 'session', none: k === 'none', plain: !k });
+      }
+      return { label, cells };
+    };
+    return {
+      weekdays: ['S', 'M', 'T', 'W', 'T', 'F', 'S'],
+      months: [
+        build('November 2026', 0, 30, { 27: 'live' }),
+        build('December 2026', 2, 31, { 4: 'session', 11: 'session', 18: 'session', 25: 'none' })
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
