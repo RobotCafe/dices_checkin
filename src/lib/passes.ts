@@ -41,12 +41,15 @@ const PRIORITY: Record<Pass["kind"], number> = { season: 0, punch: 1, dropin: 2,
 
 export type CheckInDecision =
   | { kind: "already-here"; visit: Visit }
+  | { kind: "back-today"; earlier: Visit }
   | { kind: "ok"; pass: Pass; punchCost: number; punchesLeftAfter: number | null }
   | { kind: "no-pass"; blocked: PassStatus[] };
 
 /**
  * Only this program's passes and visits are considered: a punch card belongs to one program.
  * Best usable pass: season, then punch card, then drop-in, then pay-what-you-can.
+ * A program runs once a day, so coming back the same day after checking out is covered by that day's first
+ * visit: no punch, no pass check (decided by Nicolas, 2026-11-29).
  */
 export function decideCheckIn(
   person: Person,
@@ -58,6 +61,8 @@ export function decideCheckIn(
   const pVisits = visits.filter((v) => v.programId === program.id);
   const here = pVisits.find((v) => v.personId === person.id && v.sessionDate === sessionDate && !v.voided && !v.checkOutAt);
   if (here) return { kind: "already-here", visit: here };
+  const earlier = pVisits.find((v) => v.personId === person.id && v.sessionDate === sessionDate && !v.voided && !v.returnOf);
+  if (earlier) return { kind: "back-today", earlier };
 
   const statuses = passes
     .filter((p) => p.programId === program.id && p.personId === person.id)

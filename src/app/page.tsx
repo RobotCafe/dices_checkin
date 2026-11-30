@@ -60,7 +60,10 @@ function Tracked({ program, me }: { program: Program; me: string }) {
     const d = decideCheckIn(person, program, passes, visits, today);
     if (d.kind === "already-here") return setMsg(`${person.name} is already checked in`);
     const base = { programId: program.id, personId: person.id, sessionDate: today, checkInAt: new Date().toISOString(), checkInBy: me };
-    if (d.kind === "ok") {
+    if (d.kind === "back-today") {
+      save(setDoc(doc(collection(db, "visits")), { ...base, passId: d.earlier.passId, punchCost: 0, returnOf: d.earlier.id }), `check-in for ${person.name}`);
+      setMsg(`${person.name} is back, no punch used (already came today)`);
+    } else if (d.kind === "ok") {
       save(setDoc(doc(collection(db, "visits")), { ...base, passId: d.pass.id, punchCost: d.punchCost }), `check-in for ${person.name}`);
       setMsg(d.punchesLeftAfter === null ? `${person.name} checked in` : `${person.name} checked in, ${d.punchesLeftAfter} punches left`);
     } else {
@@ -79,6 +82,7 @@ function Tracked({ program, me }: { program: Program; me: string }) {
   function badge(p: Person) {
     const d = decideCheckIn(p, program, passes, visits, today);
     if (d.kind === "already-here") return <span className="badge ok">here</span>;
+    if (d.kind === "back-today") return <span className="badge ok">came today, back for free</span>;
     if (d.kind === "no-pass") return <span className="badge warn">no valid pass</span>;
     const left = d.punchesLeftAfter === null ? null : d.punchesLeftAfter + d.punchCost;
     return <span className="badge ok">{d.pass.kind === "punch" ? `${left} punches left` : d.pass.kind}</span>;

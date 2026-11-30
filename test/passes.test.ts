@@ -71,6 +71,27 @@ test("drop-in is single use", () => {
   assert.equal(decideCheckIn(kid, gud, [dropin], [visit({ passId: "d", sessionDate: day, checkOutAt: "x", punchCost: 0 })], "2026-12-11").kind, "no-pass");
 });
 
+test("coming back the same day uses no punch and needs no fresh pass", () => {
+  const first = visit({ id: "f", sessionDate: day, checkOutAt: "2026-12-04T17:00:00Z" });
+  const d = decideCheckIn(kid, gud, [pass({})], [first], day);
+  assert.equal(d.kind, "back-today");
+  if (d.kind === "back-today") assert.equal(d.earlier.id, "f");
+  // even when that visit used the last punch, or a single-use drop-in
+  const last = Array.from({ length: 9 }, (_, i) => visit({ id: String(i) }));
+  assert.equal(decideCheckIn(kid, gud, [pass({})], [...last, first], day).kind, "back-today");
+  const dropin = pass({ id: "d", kind: "dropin", punchesTotal: null });
+  assert.equal(decideCheckIn(kid, gud, [dropin], [visit({ passId: "d", sessionDate: day, checkOutAt: "x", punchCost: 0 })], day).kind, "back-today");
+  // back again after a return visit: still points at the day's first visit
+  const back = visit({ id: "b", sessionDate: day, punchCost: 0, returnOf: "f", checkOutAt: "2026-12-04T18:00:00Z" });
+  const again = decideCheckIn(kid, gud, [pass({})], [back, first], day);
+  assert.equal(again.kind === "back-today" && again.earlier.id, "f");
+});
+
+test("a voided visit earlier today doesn't count as having come", () => {
+  const voided = visit({ id: "x", sessionDate: day, checkOutAt: "x", voided: true });
+  assert.equal(decideCheckIn(kid, gud, [pass({})], [voided], day).kind, "ok");
+});
+
 test("already checked in", () => {
   assert.equal(decideCheckIn(kid, gud, [pass({})], [visit({ sessionDate: day })], day).kind, "already-here");
 });

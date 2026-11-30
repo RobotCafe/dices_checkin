@@ -22,7 +22,7 @@ function Reports() {
         const v = visits.filter((x) => x.programId === p.id && !x.voided);
         const hc = headcounts.filter((x) => x.programId === p.id);
         const dates = new Set([...v.map((x) => x.sessionDate), ...hc.map((x) => x.sessionDate)]);
-        const attendances = p.mode === "headcount" ? hc.reduce((n, x) => n + x.count, 0) : v.length;
+        const attendances = p.mode === "headcount" ? hc.reduce((n, x) => n + x.count, 0) : v.filter((x) => !x.returnOf).length;
         return {
           p, sessions: dates.size, attendances,
           people: new Set(v.map((x) => x.personId)).size,
@@ -37,9 +37,9 @@ function Reports() {
   function exportCsv(p: Program) {
     const name = (id: string) => people.find((x) => x.id === id)?.name ?? "";
     const kind = (id: string | null) => passes.find((x) => x.id === id)?.kind ?? "";
-    const lines = [["date", "person", "check_in", "check_out", "pass_kind", "punch_cost", "override_reason", "voided"].join(",")];
+    const lines = [["date", "person", "check_in", "check_out", "pass_kind", "punch_cost", "override_reason", "voided", "came_back"].join(",")];
     visits.filter((v) => v.programId === p.id).sort((a, b) => a.checkInAt.localeCompare(b.checkInAt)).forEach((v) =>
-      lines.push([v.sessionDate, name(v.personId), v.checkInAt, v.checkOutAt ?? "", kind(v.passId), v.punchCost, v.override?.reason ?? "", v.voided ? "yes" : ""].map(csvCell).join(",")),
+      lines.push([v.sessionDate, name(v.personId), v.checkInAt, v.checkOutAt ?? "", kind(v.passId), v.punchCost, v.override?.reason ?? "", v.voided ? "yes" : "", v.returnOf ? "yes" : ""].map(csvCell).join(",")),
     );
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" }));

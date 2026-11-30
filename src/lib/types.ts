@@ -67,6 +67,8 @@ export interface Visit {
   checkOutBy?: string;
   checkOutAuto?: boolean;
   punchCost: number;
+  /** Set when the person came back the same day: id of that day's first visit. Costs nothing, not a new attendance. */
+  returnOf?: string;
   override?: { reason: string };
   voided?: boolean;
   voidedBy?: string;
