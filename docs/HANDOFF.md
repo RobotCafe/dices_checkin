@@ -193,8 +193,9 @@ If Google auth suddenly says "expired" or "invalid credentials", check the clock
   (pricing, break-even method: at about $4.50 per visit, $100/$150/$200 per Friday needs 22/33/44 kids; tier copy;
   thank-you email copy; a "Check-in app: design draft" section that predates the multi-program refactor).
 - `docs/BUILD-PLAN.md`: the redesign, step by step (written with Claude Desktop, 2026-11-29, reviewed in Claude Code).
-- `docs/design-mockups/`: nine screen mockups (plain HTML/CSS with sample data) from the Claude Design canvas
-  "DICES check-in: design mockups". They reference a `support.js` that isn't included; they still render.
+- `docs/design-mockups/`: nine screen mockups (plain HTML/CSS with sample data), a copy of the Claude Design canvas
+  "DICES check-in: design mockups" at https://claude.ai/artifact/DbsxVdtsaEpUDLQY3txNBr (the canvas is the live one).
+- Board questions (claude.ai doc, private to Nicolas): https://claude.ai/artifact/1kA2TdYrJuAv49J8zRC5AA They reference a `support.js` that isn't included; they still render.
 - `docs/CHANGELOG.md`: what changed and when, in plain language. Keep it updated with every change (see CLAUDE.md).
 - Zeffy API reference: https://api.zeffy.com/api/docs (rate limits, webhook events and signatures, Payment schema).
 

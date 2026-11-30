@@ -4,7 +4,10 @@ Read `docs/HANDOFF.md` and `CLAUDE.md` first. This plan is the next body of work
 the real app, one step at a time, and each step ships on its own. Written with Claude Desktop, reviewed and revised in
 Claude Code on 2026-11-29 with Nicolas's answers folded in.
 
-**The mockups are the design.** `docs/design-mockups/` holds one `.dc.html` file per screen (plain HTML and CSS with
+**The mockups are the design.** The live canvas is the Claude Design artifact
+https://claude.ai/artifact/DbsxVdtsaEpUDLQY3txNBr (in Nicolas's claude.ai account; Claude Code can read it with the
+Artifact tool). `docs/design-mockups/` is a copy taken on 2026-11-29 (identical apart from formatting); if they
+ever differ, the canvas is newer. It holds one `.dc.html` file per screen (plain HTML and CSS with
 sample data; open them in a browser). Match their layout, spacing, colours, sizes, wording and navigation. This plan
 adds what a picture can't say: data, rules, behaviour and edge cases. Where a mockup shows behaviour this plan says
 is out (staff-written notes, see section 3), the plan wins; otherwise build what the mockup shows. All names and
