@@ -44,6 +44,10 @@ Admin page for the admin (section 4), plus a public calendar for dices.ca.
 - Accessibility: 44 px minimum tap targets, visible focus ring, status never shown by colour alone, contrast 4.5:1.
 - Devices: a Chromebook (main, wide) and staff's own phones (narrow). Every screen works on both without
   horizontal scrolling.
+- **Access:** nothing is visible until the admin has added the person's Google address to `staff/`. Keep it
+  enforced in `firestore.rules` and `storage.rules` (never only in the UI), extend the "strangers get nothing" rules
+  test to every new collection, keep wiping the offline copy on sign-out and removal, and make every Admin SDK
+  route (invite, resend, public calendar) check the caller or return only allow-listed public fields.
 - **Privacy:** only signed-in staff and admins see anything about a child or caregiver; program leads only for their
   programs. Nothing personal on public pages, in URLs, logs or analytics (BC PIPA; these are minors).
 
@@ -334,6 +338,10 @@ belong (Programs > Settings, "Edit details" in the info panel), but who-sees-wha
 - **Firestore reads:** Today and Calendar must not load every visit and pass. Query today's visits (one listener
   across programs) and active passes; check read counts in the emulator.
 - **Offline:** the persistent cache keeps working; every screen renders from cache.
+- **Optional extra lock:** a Firebase Auth blocking function (`beforeUserCreated`) that refuses sign-in outright
+  for any Google address not in `staff/`, so strangers never even get an account. Needs the free upgrade to
+  "Firebase Authentication with Identity Platform" and a Cloud Function (Blaze is on). Not required for safety (the
+  rules already refuse them), but it keeps the user list clean. Do it with step 6 if Nicolas wants it.
 - **Roles:** admin sees everything; staff with `programIds` see only those programs on every screen and in every
   search.
 

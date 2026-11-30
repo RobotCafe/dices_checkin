@@ -1,6 +1,6 @@
 "use client";
 import type { ReactNode } from "react";
-import { logOut, signIn, useSession } from "@/lib/useData";
+import { signIn, useSession } from "@/lib/useData";
 
 export function Gate({ children, adminOnly = false }: { children: ReactNode; adminOnly?: boolean }) {
   const s = useSession();
@@ -17,8 +17,8 @@ export function Gate({ children, adminOnly = false }: { children: ReactNode; adm
     return (
       <main>
         <h1>Not on the staff list</h1>
-        <p>{s.email} hasn't been invited. Ask the admin to add you.</p>
-        <button className="secondary" onClick={logOut}>Sign out</button>
+        <p>{s.email} hasn't been invited, so you've been signed out. Ask the admin to add you.</p>
+        <button className="secondary" onClick={() => window.location.reload()}>Try another account</button>
       </main>
     );
   if (adminOnly && s.staff.role !== "admin") return <main><p>Admins only.</p></main>;

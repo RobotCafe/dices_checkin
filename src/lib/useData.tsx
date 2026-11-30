@@ -1,8 +1,8 @@
 "use client";
 import { onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signOut, type User } from "firebase/auth";
-import { collection, doc, getDoc, onSnapshot, query, where, type Query } from "firebase/firestore";
+import { collection, doc, onSnapshot, query, where, type Query } from "firebase/firestore";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { auth, db } from "./firebase";
+import { auth, db, wipeLocalData } from "./firebase";
 import type { Headcount, Household, Pass, Person, Program, StaffMember, Visit } from "./types";
 
 type Session =
@@ -16,26 +16,49 @@ export const useSession = () => useContext(Ctx);
 
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [s, setS] = useState<Session>({ state: "loading" });
-  useEffect(
-    () =>
-      onAuthStateChanged(auth, async (user) => {
-        if (!user?.email) return setS({ state: "out" });
-        const email = user.email.toLowerCase();
-        try {
-          const snap = await getDoc(doc(db, "staff", email));
+  useEffect(() => {
+    let stopStaff = () => {};
+    const stopAuth = onAuthStateChanged(auth, (user) => {
+      stopStaff();
+      // Keep the "not on the staff list" message after refuse() signs them out.
+      if (!user?.email) return setS((prev) => (prev.state === "denied" ? prev : { state: "out" }));
+      const email = user.email.toLowerCase();
+      // Not staff (or removed by the admin): sign out and delete the device's offline copy, so nothing about
+      // children stays on a shared Chromebook or a former staff member's phone.
+      const refuse = () => {
+        stopStaff();
+        setS({ state: "denied", email });
+        signOut(auth).finally(() => wipeLocalData().catch(() => {}));
+      };
+      // Live, so removal or a change of programs takes effect at once. Offline, the cached staff doc is used
+      // (check-in must work without wifi); the server's answer wins as soon as the device is back online.
+      stopStaff = onSnapshot(
+        doc(db, "staff", email),
+        { includeMetadataChanges: true },
+        (snap) => {
           if (snap.exists()) setS({ state: "in", user, staff: snap.data() as StaffMember });
-          else setS({ state: "denied", email });
-        } catch {
-          setS({ state: "denied", email });
-        }
-      }),
-    [],
-  );
+          else if (!snap.metadata.fromCache) refuse();
+        },
+        (err) => {
+          if (err.code === "permission-denied") refuse();
+        },
+      );
+    });
+    return () => {
+      stopStaff();
+      stopAuth();
+    };
+  }, []);
   return <Ctx.Provider value={s}>{children}</Ctx.Provider>;
 }
 
 export const signIn = () => signInWithPopup(auth, new GoogleAuthProvider());
-export const logOut = () => signOut(auth);
+/** Sign out, delete this device's offline copy of the data, and start fresh. */
+export async function logOut() {
+  await signOut(auth);
+  await wipeLocalData().catch(() => {}); // fails only if another tab of the app is still open
+  window.location.reload();
+}
 
 /** Live query. Re-subscribes when `key` changes; pass null to skip. */
 export function useQuery<T>(q: Query | null, key: string): T[] {

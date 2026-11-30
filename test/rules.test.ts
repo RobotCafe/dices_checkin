@@ -48,9 +48,23 @@ beforeEach(async () => {
 const peopleIn = (db: ReturnType<typeof as>, pid: string) =>
   query(collection(db, "people"), where("programIds", "array-contains", pid), where("mergedInto", "==", null));
 
-test("strangers and unverified emails get nothing", async () => {
-  await assertFails(getDoc(doc(as(STRANGER), "people", "ada")));
-  await assertFails(getDoc(doc(as(LEAD, false), "people", "ada")));
+test("strangers, unverified emails and signed-out visitors get nothing, anywhere", async () => {
+  const collections = ["staff", "programs", "households", "people", "passes", "visits", "headcounts", "payments", "webhookEvents", "audit"];
+  const visitors = [
+    as(STRANGER), // signed in with any Google account, but not invited
+    as(LEAD, false), // invited address, but not verified
+    env.unauthenticatedContext().firestore(), // not signed in at all
+  ];
+  for (const db of visitors) {
+    for (const c of collections) {
+      await assertFails(getDocs(collection(db, c)));
+    }
+    await assertFails(getDoc(doc(db, "people", "ada")));
+    await assertFails(getDoc(doc(db, "staff", STRANGER)));
+    await assertFails(getDocs(peopleIn(db, "gud")));
+    await assertFails(setDoc(doc(db, "staff", STRANGER), { email: STRANGER, role: "admin" }));
+    await assertFails(setDoc(doc(db, "people", "x"), { name: "x", programIds: ["gud"], mergedInto: null }));
+  }
 });
 
 test("program lead: the check-in screen's queries work for their program", async () => {

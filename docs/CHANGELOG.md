@@ -14,6 +14,15 @@ Sections per release: **Added** (new features), **Changed** (behaviour that work
   search list shows "came today, back for free", reports count it as one attendance, and the CSV export has a
   new "came_back" column.
 
+### Security
+- Signing out now deletes the offline copy of the data from that device, so children's details don't stay in the
+  browser on a shared Chromebook or a phone.
+- Someone who signs in but isn't on the staff list is signed out straight away, and the device's offline copy is
+  deleted. If the admin removes a staff member, the same happens on their devices as soon as they're online, and
+  changes to which programs they can see apply at once.
+- The security tests now check that strangers, unverified emails and signed-out visitors can't read or write
+  anything in any part of the database.
+
 ### Setup
 - Docs moved into `docs/` (HANDOFF, CHANGELOG), with the new redesign plan (`docs/BUILD-PLAN.md`) and screen
   mockups (`docs/design-mockups/`). The plan was reviewed: preview sign-in, image storage cost, how notes are

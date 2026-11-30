@@ -1,6 +1,12 @@
 import { getApps, initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager } from "firebase/firestore";
+import {
+  clearIndexedDbPersistence,
+  initializeFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
+  terminate,
+} from "firebase/firestore";
 
 const app =
   getApps()[0] ??
@@ -20,3 +26,12 @@ export const db =
     : initializeFirestore(app, {
         localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
       });
+
+/**
+ * Deletes this device's offline copy of the data (children's details included). Run on sign-out and when the
+ * server says this account isn't (or is no longer) staff. Afterwards `db` is unusable: reload the page.
+ */
+export async function wipeLocalData() {
+  await terminate(db);
+  await clearIndexedDbPersistence(db);
+}

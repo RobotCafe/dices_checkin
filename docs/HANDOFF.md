@@ -35,6 +35,12 @@ Programs like Growing Up Denman had no way to collect payment at registration or
   check. Reports count it as one attendance.
 - **Who sees child and caregiver data:** only signed-in staff and admins (program leads only for their programs).
   Nothing personal on public pages, in URLs or in logs. This is what `firestore.rules` already enforces.
+- **No access until the admin clears you.** Anyone can complete Google sign-in, but the database itself (Firestore
+  rules, enforced on Google's servers, not in the app) refuses every read and write unless `staff/{email}` exists,
+  and only the admin can create that. Tested for strangers, unverified emails and signed-out visitors on every
+  collection. Refused accounts are signed out at once, and sign-out or removal deletes the device's offline copy
+  (`wipeLocalData` in `src/lib/firebase.ts`). Any server route that uses the Admin SDK bypasses the rules, so it
+  must check the caller itself (the webhook checks Zeffy's signature; future admin routes verify the ID token).
 - **Notes come only from Zeffy:** the answers given in the Zeffy form when buying a pass. Staff don't write notes.
 - **The redesign follows the mockups** in `docs/design-mockups/` for visuals and navigation (Today, Programs,
   Calendar, People, Reports), plus an **Admin page** (admin only, modelled on GreenRaven's Settings page) where
