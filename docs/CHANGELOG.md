@@ -18,6 +18,9 @@ Sections per release: **Added** (new features), **Changed** (behaviour that work
 - Docs moved into `docs/` (HANDOFF, CHANGELOG), with the new redesign plan (`docs/BUILD-PLAN.md`) and screen
   mockups (`docs/design-mockups/`). The plan was reviewed: preview sign-in, image storage cost, how notes are
   stored and step order are fixed in it.
+- Build plan rewritten around the mockups: the whole app is redesigned (Today, Session, Programs, Calendar, People,
+  Reports, public calendar), admin tools are folded into those screens, notes come only from the Zeffy form, staff
+  invites come with a ready-to-send email, and program images go in US Firebase Storage (Blaze plan now on).
 - HANDOFF records the decisions from 2026-11-29: Year Supporter is a season pass for one program, programs are
   independent, staff use a Chromebook and phones, same-day return is free, and only staff and admins see child
   and caregiver data.

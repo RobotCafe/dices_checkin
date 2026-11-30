@@ -35,6 +35,10 @@ Programs like Growing Up Denman had no way to collect payment at registration or
   check. Reports count it as one attendance.
 - **Who sees child and caregiver data:** only signed-in staff and admins (program leads only for their programs).
   Nothing personal on public pages, in URLs or in logs. This is what `firestore.rules` already enforces.
+- **Notes come only from Zeffy:** the answers given in the Zeffy form when buying a pass. Staff don't write notes.
+- **The redesign follows the mockups** in `docs/design-mockups/` for visuals and navigation (Today, Programs,
+  Calendar, People, Reports). There is no separate Admin screen: the admin uses the same screens with extra
+  controls, including inviting staff (the app writes the invite email for the admin to send).
 - Check-in **and** check-out are recorded. "Close session" checks out everyone left, flagged as automatic.
 - Duplicate people can be merged (admin). Staff-only login: one master admin, staff by invite (Google sign-in).
   Invited staff can be limited to specific programs (program leads).
@@ -122,6 +126,8 @@ connector in Claude Code; Vercel and Zeffy (read-only) connectors are available.
 - Firestore `(default)` in northamerica-northeast1 (Montreal); rules and indexes deployed
   (`firebase deploy --only firestore`). Google sign-in enabled. Authorized domains: dices-checkin.vercel.app
   (add checkin.dices.ca when the CNAME is in).
+- **Blaze (pay-as-you-go) plan turned on 2026-11-29**, for Storage. Program images go in a US Storage bucket
+  (us-west1), which the no-cost allowance covers; set a $1 budget alert. Firestore stays in Montréal.
 - Master admin: Nicolas's Google account. Growing Up Denman program created by `npm run seed-admin`, with its
   Zeffy campaign id set.
 - Lesson learned: never run `firebase deploy` before the database exists; it silently creates `(default)` in the
