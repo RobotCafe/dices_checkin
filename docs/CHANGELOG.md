@@ -15,11 +15,12 @@ Sections per release: **Added** (new features), **Changed** (behaviour that work
   new "came_back" column.
 
 ### Security
-- Signing out now deletes the offline copy of the data from that device, so children's details don't stay in the
-  browser on a shared Chromebook or a phone.
-- Someone who signs in but isn't on the staff list is signed out straight away, and the device's offline copy is
-  deleted. If the admin removes a staff member, the same happens on their devices as soon as they're online, and
-  changes to which programs they can see apply at once.
+- The app is now online only and keeps nothing on the device: children's details are no longer stored in the
+  browser, and the offline copy left by version 0.2.0 is deleted the next time the app opens. Without internet
+  the app shows "No internet connection" instead of any data. If a save isn't confirmed within 10 seconds, the
+  screen warns to check the connection.
+- Someone who signs in but isn't on the staff list is signed out straight away. If the admin removes a staff
+  member, the same happens on their devices at once, and changes to which programs they can see apply at once.
 - The security tests now check that strangers, unverified emails and signed-out visitors can't read or write
   anything in any part of the database.
 

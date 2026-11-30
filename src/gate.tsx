@@ -1,9 +1,17 @@
 "use client";
 import type { ReactNode } from "react";
-import { signIn, useSession } from "@/lib/useData";
+import { signIn, useOnline, useSession } from "@/lib/useData";
 
 export function Gate({ children, adminOnly = false }: { children: ReactNode; adminOnly?: boolean }) {
   const s = useSession();
+  const online = useOnline();
+  if (!online)
+    return (
+      <main>
+        <h1>No internet connection</h1>
+        <p>The check-in app only works online. It will come back by itself when the connection returns.</p>
+      </main>
+    );
   if (s.state === "loading") return <main>Loading…</main>;
   if (s.state === "out")
     return (

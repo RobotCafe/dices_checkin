@@ -47,7 +47,7 @@ Pushing to `main` deploys to production on Vercel. Test against the emulator, ne
 - Pass priority at check-in: season, then punch card, then drop-in, then pay-what-you-can.
 - Punch cards cost 1 punch per visit, 0 under the program's free age (Growing Up Denman: under 3).
 - Coming back the same day after checking out is free and counts as one attendance (programs run once a day).
-- Drop-in / pay-what-you-can are single use. Punches left = punches bought minus non-voided visits (works offline).
+- Drop-in / pay-what-you-can are single use. Punches left = punches bought minus non-voided visits. The app is online only.
 - BC time is UTC-7 with no DST (`src/lib/time.ts`).
 - Only signed-in staff and admins can see anything about a child or caregiver.
 - Staff = verified Google email with a doc in `staff/`. The admin sees everything; invited staff can be limited to

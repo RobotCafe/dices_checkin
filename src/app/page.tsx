@@ -14,7 +14,7 @@ function Headcount({ program, me }: { program: Program; me: string }) {
   const today = bcDate(new Date());
   const id = `${program.id}_${today}`;
   const count = headcounts.find((h) => h.id === id)?.count ?? 0;
-  // increment() so taps from several tablets (or made offline) all add up instead of overwriting.
+  // increment() so taps from several devices at once all add up instead of overwriting.
   const add = (by: 1 | -1) => {
     if (by < 0 && count <= 0) return;
     setDoc(doc(db, "headcounts", id), {
@@ -51,10 +51,15 @@ function Tracked({ program, me }: { program: Program; me: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q, people, households]);
 
-  // Don't await writes: offline, Firestore only resolves them once the server confirms, which would
-  // leave the screen looking stuck. The local cache updates immediately and syncs when back online.
-  const save = (write: Promise<unknown>, what: string) =>
-    write.catch((e) => setMsg(`Couldn't save ${what}: ${e?.message ?? e}`));
+  // Writes aren't awaited, so the screen updates at once (Firestore shows the change locally). If the server
+  // hasn't confirmed within 10 seconds the connection is probably down: say so, since the app is online only
+  // and an unconfirmed write is lost if the page is closed.
+  const save = (write: Promise<unknown>, what: string) => {
+    const slow = setTimeout(() => setMsg(`Still saving ${what}… check the internet connection and don't close this page.`), 10_000);
+    write
+      .catch((e) => setMsg(`Couldn't save ${what}: ${e?.message ?? e}`))
+      .finally(() => clearTimeout(slow));
+  };
 
   function checkIn(person: Person) {
     const d = decideCheckIn(person, program, passes, visits, today);

@@ -46,15 +46,14 @@ Admin page for the admin (section 4), plus a public calendar for dices.ca.
   horizontal scrolling.
 - **Access:** nothing is visible until the admin has added the person's Google address to `staff/`. Keep it
   enforced in `firestore.rules` and `storage.rules` (never only in the UI), extend the "strangers get nothing" rules
-  test to every new collection, keep wiping the offline copy on sign-out and removal, and make every Admin SDK
+  test to every new collection, store nothing on the device (online only), and make every Admin SDK
   route (invite, resend, public calendar) check the caller or return only allow-listed public fields.
 - **Privacy:** only signed-in staff and admins see anything about a child or caregiver; program leads only for their
   programs. Nothing personal on public pages, in URLs, logs or analytics (BC PIPA; these are minors).
 
 ## 1. Design tokens (taken from the mockups)
 
-Font: Figtree 400/500/600/700/800 via `next/font/google` in `layout.tsx` (served from the app, so no layout jump and
-it works offline), fallback `system-ui`. Put the tokens in CSS variables in `globals.css`.
+Font: Figtree 400/500/600/700/800 via `next/font/google` in `layout.tsx` (served from the app, so no layout jump), fallback `system-ui`. Put the tokens in CSS variables in `globals.css`.
 
 | Token | Value |
 |---|---|
@@ -88,8 +87,8 @@ All additive; existing documents keep working. Update `src/lib/types.ts`, `fires
   ("Read more about this program" on dices.ca), `publicListed?: boolean`.
 - `schedule?: { weekly: { weekday: 0-6 (0 = Sunday), start: "HH:MM", end: "HH:MM" }[], skip: string[], extra:
   { date, start, end, note? }[] }`.
-- `questions` gains `notes` (comma-separated pieces of Zeffy question text whose answers become registration notes,
-  e.g. "Other dietary, suggestion") and `guardian` (piece of the caregiver checkbox question, e.g. "caregiver").
+- `questions` gains `notes` (piece of the Zeffy question text whose answer becomes the registration note; for
+  Growing Up Denman the per-attendee question is called **"Other notes"**) and `guardian` (piece of the caregiver checkbox question, e.g. "caregiver").
 - `PassTypeConfig` gains `priceCents?` (public calendar).
 
 **Pass** gains, filled by the Zeffy webhook only (from that purchase's answers):
@@ -123,9 +122,11 @@ person and household details; whoever checked a person in may undo it (set `void
 
 ## 3. Notes come from Zeffy, not from staff
 
-Notes are the answers given in the Zeffy form when buying a drop-in, punch card or Year Supporter pass, nothing
+Notes are what the buyer writes in the Zeffy **"Other notes"** question, which Nicolas added to the campaign's
+attendee information (asked for each ticket when buying a drop-in, punch card or Year Supporter pass). Nothing
 else. Staff don't write notes in the app. So:
-- The webhook copies the answers to the questions in `program.questions.notes` onto the pass it creates, and the
+- The webhook reads "Other notes" from that ticket's own answers (`items[].questions`), copies it onto the pass it
+  creates, and copies the
   caregiver checkbox (`program.questions.guardian`) into `guardianConfirmed`. Answers to "Other dietary
   restrictions" also become dietary chips.
 - The info panel shows the notes from that person's passes in this program, newest purchase first, labelled "From
@@ -268,8 +269,7 @@ belong (Programs > Settings, "Edit details" in the info panel), but who-sees-wha
   - Same household: siblings, with "under 3, no punch used".
   - Registration notes (section 3), plus Check in and "Edit details (admin)".
   - "Only staff of this program can see this."
-  - Opens from the "i" on every card and every Here now row. Focus stays in the panel; Escape closes it; it opens
-    offline from cache.
+  - Opens from the "i" on every card and every Here now row. Focus stays in the panel; Escape closes it.
 - **Webhook:** saves pass notes and `guardianConfirmed` (section 3), with tests on spec-shaped payloads.
 
 ### Step 3: Phone layouts
@@ -337,7 +337,8 @@ belong (Programs > Settings, "Edit details" in the info panel), but who-sees-wha
 ## 6. Cross-cutting
 - **Firestore reads:** Today and Calendar must not load every visit and pass. Query today's visits (one listener
   across programs) and active passes; check read counts in the emulator.
-- **Offline:** the persistent cache keeps working; every screen renders from cache.
+- **Online only** (decided 2026-11-29: there is always internet). Firestore uses its in-memory cache; nothing is
+  stored on the device. Without a connection the app shows "No internet connection" instead of any data.
 - **Optional extra lock:** a Firebase Auth blocking function (`beforeUserCreated`) that refuses sign-in outright
   for any Google address not in `staff/`, so strangers never even get an account. Needs the free upgrade to
   "Firebase Authentication with Identity Platform" and a Cloud Function (Blaze is on). Not required for safety (the
@@ -347,18 +348,17 @@ belong (Programs > Settings, "Edit details" in the info panel), but who-sees-wha
 
 ## 7. Open questions for Nicolas (ask before the step that needs them)
 1. **Step 0:** the logo file.
-2. **Step 2:** which Zeffy questions count as notes for Growing Up Denman? Suggested: "Other dietary restrictions"
-   and "suggestions". The cost acknowledgment checkbox isn't a note.
-3. **Step 7:** which programs are public; prices typed into the app, or read from Zeffy?
-4. **Anytime:** retention: how long to keep visits and raw Zeffy payloads (including their answers).
+2. **Step 7:** which programs are public; prices typed into the app, or read from Zeffy?
+3. **Anytime:** retention: how long to keep visits and raw Zeffy payloads (including their answers).
 
 Settled on 2026-11-29 (see HANDOFF decisions):
 - Coming back the same day is free.
 - Only staff and admins see child and caregiver data.
-- Notes come only from Zeffy.
+- Notes come only from Zeffy's per-ticket "Other notes" question.
 - Navigation follows the mockups, plus an Admin page (admin only) that controls which staff see which programs.
 - Year Supporter is a season pass for one program.
 - Images go in US Storage (Blaze is on).
+- Online only: no offline check-in (there is always internet).
 - Invite emails are sent through Resend, as in GreenRaven.
 
 ## 8. Not part of this redesign (from HANDOFF)

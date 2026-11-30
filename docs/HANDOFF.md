@@ -38,10 +38,12 @@ Programs like Growing Up Denman had no way to collect payment at registration or
 - **No access until the admin clears you.** Anyone can complete Google sign-in, but the database itself (Firestore
   rules, enforced on Google's servers, not in the app) refuses every read and write unless `staff/{email}` exists,
   and only the admin can create that. Tested for strangers, unverified emails and signed-out visitors on every
-  collection. Refused accounts are signed out at once, and sign-out or removal deletes the device's offline copy
-  (`wipeLocalData` in `src/lib/firebase.ts`). Any server route that uses the Admin SDK bypasses the rules, so it
+  collection. Refused or removed accounts are signed out at once. The app is online only and stores nothing on the
+  device (in-memory cache; leftovers from 0.2.0's offline copy are deleted on load). Any server route that uses the Admin SDK bypasses the rules, so it
   must check the caller itself (the webhook checks Zeffy's signature; future admin routes verify the ID token).
-- **Notes come only from Zeffy:** the answers given in the Zeffy form when buying a pass. Staff don't write notes.
+- **Notes come only from Zeffy:** the per-ticket (attendee information) question "Other notes", answered when
+  buying a pass. Staff don't write notes.
+- **Online only, no offline check-in** (2026-11-29): there is always internet at the sites.
 - **The redesign follows the mockups** in `docs/design-mockups/` for visuals and navigation (Today, Programs,
   Calendar, People, Reports), plus an **Admin page** (admin only, modelled on GreenRaven's Settings page) where
   the admin invites staff (emails sent through **Resend**, the same pattern as GreenRaven), edits the invite
@@ -66,7 +68,7 @@ against the emulator, not the live project, and never write test records into th
   claims each payment in a transaction (simultaneous retries made duplicate passes) and keeps an earlier refund flag.
 - `src/lib/types.ts`: Program, Household, Person, Pass, Visit, Headcount, StaffMember.
 - `src/lib/passes.ts`: pure check-in logic (`decideCheckIn`, `statusOf`, `punchCostFor`). Punches left are
-  computed from visits (so it works offline). Pass priority: season, punch, drop-in, pay-what-you-can.
+  computed from visits. Pass priority: season, punch, drop-in, pay-what-you-can.
 - `src/lib/zeffy.ts`: maps a Zeffy payment to tickets, following Zeffy's documented schema (see below).
 - `src/lib/zeffyApi.ts`: read-only `GET /v1/payments/:id` (used for `payment.updated`).
 - `src/lib/webhookSignature.ts`: verifies `Zeffy-Signature`.
@@ -83,7 +85,8 @@ against the emulator, not the live project, and never write test records into th
   limited by `programIds`; headcount docs accept only their own fields; a visit is checked out once; payments and
   webhookEvents readable by admin only.
 - `scripts/seed-admin.ts`: creates the master admin and an example Growing Up Denman program.
-- Offline: Firestore persistent local cache is enabled in `src/lib/firebase.ts` (not yet tested on the Chromebook or a phone).
+- Online only: Firestore's in-memory cache (`src/lib/firebase.ts`); a "No internet connection" screen when the
+  device is offline, and a warning if a save isn't confirmed within 10 seconds.
 
 ## What is unverified or known-weak (check these first)
 1. **Zeffy payload shape: documented, not yet seen live.** Zeffy's API reference is https://api.zeffy.com/api/docs
@@ -115,7 +118,8 @@ against the emulator, not the live project, and never write test records into th
   Additional donations enabled.
 - Per-ticket questions: Full Name, Email, Phone (optional), Child's Name, Child's Birth date (separate text fields),
   Dietary restrictions (multi-select), Other dietary restrictions, caregiver/guardian checkbox, DICES cost
-  acknowledgment checkbox, suggestions (optional).
+  acknowledgment checkbox, suggestions (optional), and "Other notes" (added by Nicolas 2026-11-29, in the
+  attendee information, so it's asked per ticket).
 - Campaign id: `67328e79-bef7-4ffe-9bba-630ae75f35cc` (paste into Admin > Programs). Checked 2026-11-26: 25 active
   Friday occurrences, Nov 27 2026 to Jun 25 2027, 9:00 to 12:00. No session (archived) on Dec 25, Jan 1, Mar 19,
   Mar 26 (spring break) and May 21. Many archived duplicates from edits; ignore them. $0 raised so far.
@@ -179,7 +183,7 @@ If Google auth suddenly says "expired" or "invalid credentials", check the clock
    step that needs them.
 4. CNAME for checkin.dices.ca, then the authorized domain in Firebase and the Zeffy webhook URL (the public
    calendar step needs it).
-5. Try it on the Chromebook and a phone: offline check-in, large tap targets.
+5. Try it on the Chromebook and a phone: large tap targets, behaviour when the wifi drops.
 6. Revenue and break-even per program (inputs: cost per session, revenue from passes) and a visit-void screen;
    decide what happens to passes on a refund.
 7. Retention/cleanup of children's records after each season; make it an installable PWA.

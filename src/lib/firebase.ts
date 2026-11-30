@@ -1,12 +1,6 @@
 import { getApps, initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
-import {
-  clearIndexedDbPersistence,
-  initializeFirestore,
-  persistentLocalCache,
-  persistentMultipleTabManager,
-  terminate,
-} from "firebase/firestore";
+import { initializeFirestore } from "firebase/firestore";
 
 const app =
   getApps()[0] ??
@@ -19,19 +13,16 @@ const app =
 
 export const auth = getAuth(app);
 
-// Offline persistence so check-in keeps working if the school wifi drops.
-export const db =
-  typeof window === "undefined"
-    ? initializeFirestore(app, {})
-    : initializeFirestore(app, {
-        localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
-      });
+// Online only (decided 2026-11-29: there is always internet at the sites). Firestore's default in-memory cache:
+// nothing about children is stored on the device, and it is gone when the tab closes or the page reloads.
+export const db = initializeFirestore(app, {});
 
 /**
- * Deletes this device's offline copy of the data (children's details included). Run on sign-out and when the
- * server says this account isn't (or is no longer) staff. Afterwards `db` is unusable: reload the page.
+ * Version 0.2.0 kept an offline copy in the browser (IndexedDB). Delete any that is left on this device.
+ * Firestore names its databases "firestore/<app>/<project>/main".
  */
-export async function wipeLocalData() {
-  await terminate(db);
-  await clearIndexedDbPersistence(db);
+export async function removeOldOfflineCopies() {
+  if (typeof indexedDB === "undefined" || !indexedDB.databases) return;
+  const dbs = await indexedDB.databases();
+  for (const d of dbs) if (d.name?.startsWith("firestore/")) indexedDB.deleteDatabase(d.name);
 }
