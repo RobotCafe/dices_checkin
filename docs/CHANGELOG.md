@@ -8,6 +8,10 @@ Sections per release: **Added** (new features), **Changed** (behaviour that work
 
 ## Unreleased
 
+### Changed
+- Demo Today screen: "Coming up this week" is now "Next 7 days"; programs with nothing coming up (like Holiday
+  hampers) no longer show an "Open session" button; the food bank counter says what the +1 and −1 buttons do.
+
 ### Added
 - A clickable demo of the new design at `/demo`, with made-up families (no sign-in, nothing saved, never touches
   the real database). It covers Today, check-in and check-out with Undo and override, the info panel, Programs

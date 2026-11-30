@@ -38,7 +38,8 @@ function SessionCard({ program, session }: { program: Program; session: Session 
             {statusPill(st)}
           </div>
           <div><div className="bignum">{count}</div><div className="muted">people today</div></div>
-          <div className="row" style={{ gap: 12, marginTop: "auto" }}>
+          <div className="muted small" style={{ marginTop: "auto" }}>Tap +1 as each person arrives. −1 fixes a mistake.</div>
+          <div className="row" style={{ gap: 12 }}>
             <button className="btn btn-lg" style={{ width: 84 }} onClick={() => d.addHeadcount(program.id, -1)} aria-label={`Remove one from ${program.name}`} disabled={count === 0}>−1</button>
             <button className="btn btn-lg btn-primary" style={{ flex: 1 }} onClick={() => d.addHeadcount(program.id, 1)} aria-label={`Add one to ${program.name}`}>+1</button>
           </div>
@@ -103,7 +104,7 @@ export function Today() {
 
       <section className={me.role === "admin" ? "split-32" : ""}>
         <div className="card pad">
-          <h2 className="section-title" style={{ marginBottom: 14 }}>Coming up this week</h2>
+          <h2 className="section-title" style={{ marginBottom: 14 }}>Next 7 days</h2>
           {coming.length === 0 && <p className="muted">Nothing in the next 7 days.</p>}
           {coming.map((s) => (
             <div className="list-line" key={`${s.programId}-${s.date}-${s.start}`}>
@@ -129,7 +130,7 @@ export function Today() {
       {others.length > 0 && (
         <section className="card pad">
           <h2 className="section-title" style={{ marginBottom: 4 }}>Other programs</h2>
-          <p className="muted small" style={{ marginBottom: 10 }}>Not scheduled today. You can still open a session for a catch-up day.</p>
+          <p className="muted small" style={{ marginBottom: 10 }}>Not scheduled today. You can still open a session for a catch-up day. Programs with nothing coming up have no button.</p>
           {others.map((p) => {
             const next = sessionsBetween([p], addDays(today, 1), addDays(today, 120))[0];
             return (
@@ -137,7 +138,7 @@ export function Today() {
                 <span className="cdot" style={{ background: colorOf(p) }} />
                 <strong style={{ flex: 1 }}>{p.name}</strong>
                 <span className="muted small">{next ? `Next: ${shortDate(next.date)}` : p.schedule ? "No upcoming sessions" : "No schedule set yet"}</span>
-                <Link className="btn" href={`${base}/session/${p.id}`}>Open session</Link>
+                {next && <Link className="btn" href={`${base}/session/${p.id}`}>Open session</Link>}
               </div>
             );
           })}
