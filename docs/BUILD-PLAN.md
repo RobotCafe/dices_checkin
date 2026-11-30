@@ -26,6 +26,14 @@ Admin page for the admin (section 4), plus a public calendar for dices.ca.
 | (none: follow the mockups' style) | Login, People, Admin | 0, 6 |
 | PublicCalendar, PublicCalendarPhone | Public calendar embedded on dices.ca | 7 |
 
+## Progress
+
+- **2026-11-29: demo built** (branch `design/demo`, route `/demo`). Every screen in the table above, plus Reports,
+  in the mockups' design, running on made-up data in memory through `useData()` (`src/ui/data.tsx`). Built for the
+  board meeting on 2026-11-30. Also done: `src/lib/schedule.ts` with tests, the new optional fields in `types.ts`.
+- **Next:** a Firestore provider for `useData()` (scoped queries, see section 6), then move the live routes from
+  `src/app/(app)` onto the new screens one step at a time, with the rules, webhook and server work each step lists.
+
 ## 0. Ground rules (every step)
 
 - **Branches and previews.** One branch per step (`design/step-N-name`), PR into `staging`. Vercel serves the
@@ -109,7 +117,7 @@ All additive; existing documents keep working. Update `src/lib/types.ts`, `fires
 - Editing as plain text: weekly rules one per line (`Fri 09:00-12:00`), skip dates as a list, one-offs one per line
   (`2026-12-12 10:00-14:00 Holiday workshop`), with clear errors (bad weekday, end before start, bad date).
 - Test with real data: Fridays 9:00-12:00, 2026-11-27 to 2027-06-25 = 25 sessions, skipping 2026-12-25,
-  2027-01-01, 2027-03-19, 2027-03-26, 2027-05-21. Test the BC boundaries (08:00 BC = 15:00 UTC; midnight).
+  2027-01-01, 2027-02-26, 2027-03-19, 2027-03-26, 2027-05-21. Test the BC boundaries (08:00 BC = 15:00 UTC; midnight).
 
 **Shared definitions** (put them in `src/lib/` with tests, use them everywhere):
 - *Here now:* today's visits, not voided, not checked out.

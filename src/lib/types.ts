@@ -4,6 +4,26 @@ export interface PassTypeConfig {
   label: string; // also the text matched (case-insensitive substring) against the Zeffy rate name
   kind: PassKind;
   punches?: number; // punch cards only
+  /** Price shown on the public calendar, in cents. */
+  priceCents?: number;
+}
+
+export interface WeeklyRule {
+  weekday: number; // 0 = Sunday
+  start: string; // "HH:MM", BC time
+  end: string;
+}
+export interface ExtraSession {
+  date: string; // YYYY-MM-DD
+  start: string;
+  end: string;
+  note?: string;
+}
+/** When a program runs. Weekly rules apply within the season, minus `skip`; `extra` always applies. */
+export interface Schedule {
+  weekly: WeeklyRule[];
+  skip: string[];
+  extra: ExtraSession[];
 }
 
 export interface Program {
@@ -20,6 +40,21 @@ export interface Program {
   /** Substrings that identify each Zeffy per-ticket question. Empty name = the buyer is the attendee. */
   questions: { name: string; birth: string; dietary: string };
   archived?: boolean;
+  color?: string;
+  /** Short name for calendar cells and narrow columns ("Arts and Rec"). */
+  shortName?: string;
+  schedule?: Schedule;
+  location?: string;
+  description?: string;
+  /** Shown on the Today card ("Lead: Sam Taylor"). */
+  leadName?: string;
+  imageUrl?: string;
+  imageAlt?: string;
+  /** Public Zeffy campaign page (take payment, register). */
+  zeffyUrl?: string;
+  /** "Read more" page on dices.ca. */
+  moreUrl?: string;
+  publicListed?: boolean;
 }
 
 export interface Household {
@@ -53,6 +88,10 @@ export interface Pass {
   validThrough: string;
   punchesTotal: number | null;
   status: "active" | "void";
+  /** Answers to the program's notes question ("Other notes") on this ticket, from Zeffy. */
+  notes?: { question: string; answer: string }[];
+  /** The caregiver checkbox on this ticket, from Zeffy. */
+  guardianConfirmed?: boolean;
 }
 
 export interface Visit {
@@ -69,7 +108,7 @@ export interface Visit {
   punchCost: number;
   /** Set when the person came back the same day: id of that day's first visit. Costs nothing, not a new attendance. */
   returnOf?: string;
-  override?: { reason: string };
+  override?: { reason: string; resolvedBy?: string; resolvedAt?: string };
   voided?: boolean;
   voidedBy?: string;
   voidReason?: string;
@@ -91,4 +130,7 @@ export interface StaffMember {
   /** Program leads: only these programs. Absent/null = all programs. Admins always see all. */
   programIds?: string[] | null;
   invitedBy?: string;
+  name?: string;
+  invitedAt?: string;
+  lastInviteAt?: string;
 }
